@@ -9,8 +9,8 @@ Static HTML/CSS/JS site, deployed automatically to GitHub Pages via a GitHub Act
 - `index.html` — home page
 - `Research.html`, `Publications.html`, `News.html`, `People.html`, `Openings.html`, `Lab_facilities.html`, `Teaching.html`, `Contact_Us.html` — main site pages
 - `Optimization.html`, `computational_thermodynamics.html`, `gibbs_cvm.html`, `data.html`, `user_charges.html`, `charpy.html` — research/facility sub-pages
-- `header.html`, `navbar.html`, `footer.html` — shared page fragments
-- `style.css`, `style.js` — site styling and scripting
+- `header.html`, `footer.html` — shared page fragments
+- `style.css` — site styling
 - `image/` — site images and logos
 - `pdf/` — publications and downloadable PDFs
 - `.github/workflows/static.yml` — GitHub Pages deployment workflow
