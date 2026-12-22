@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- BEGIN head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software &amp; Data | Materials Modeling Lab, IIT (BHU)</title>
+<meta name="description" content="Thermodynamic databases (.tdb) and codes developed at the Materials Modeling Lab, IIT (BHU): expCVM and expMCS.">
+<link rel="canonical" href="https://vijindal.github.io/MML_Group/Software.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Materials Modeling Lab, IIT (BHU)">
+<meta property="og:title" content="Software &amp; Data | Materials Modeling Lab, IIT (BHU)">
+<meta property="og:description" content="Thermodynamic databases (.tdb) and codes developed at the Materials Modeling Lab, IIT (BHU): expCVM and expMCS.">
+<meta property="og:url" content="https://vijindal.github.io/MML_Group/Software.html">
+<meta property="og:image" content="https://vijindal.github.io/MML_Group/image/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- END head -->
+</head>
+<body>
+<!-- BEGIN header -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Materials Modeling Lab <span>IIT (BHU) Varanasi</span></a>
+    <nav class="site-nav" aria-label="Main">
+    <a href="Research.html">Research</a>
+    <a href="Software.html" aria-current="page">Software &amp; Data</a>
+    <a href="Publications.html">Publications</a>
+    <a href="People.html">People</a>
+    <a href="Teaching.html">Teaching</a>
+    <a href="Openings.html">Join</a>
+    </nav>
+  </div>
+</header>
+<!-- END header -->
+
+<main class="wrap">
+
+  <section class="page-intro">
+    <h1>Software &amp; Data</h1>
+    <p>Thermodynamic databases and codes developed in the lab. The databases are free to download. The codes are under active development and are described here for reference. If you use our databases, please cite the source listed with each.</p>
+    <p class="tiny" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+      <span><span class="st av">Available</span> free download</span>
+      <span><span class="st dv">In development</span> not yet released</span>
+    </p>
+  </section>
+
+  <section class="section" id="databases">
+    <h2 class="label">Thermodynamic databases</h2>
+    <div class="table-box">
+      <table style="min-width:760px">
+        <thead><tr><th>System</th><th>Model and phases</th><th>Source</th><th>Status</th><th>File</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="nowrap"><b>Nb-Ti-V-Zr</b></td>
+            <td>Multicomponent CE-CVM, bcc with short-range order</td>
+            <td>Jindal &amp; Lele, <a href="https://doi.org/10.1016/j.calphad.2025.102825" rel="noopener"><i>Calphad</i> 89 (2025) 102825</a></td>
+            <td><span class="st av">Available</span></td>
+            <td><a href="data/tdb/NbTiVZr_CVM.tdb" download>Download</a></td>
+          </tr>
+          <tr>
+            <td class="nowrap"><b>Ti-B-Fe-Mo</b></td>
+            <td>CALPHAD, with Bayesian uncertainty on the parameters</td>
+            <td>B. Vamsi Krishna, M.Tech thesis, IIT (BHU), 2026</td>
+            <td><span class="st av">Available</span></td>
+            <td><a href="data/tdb/TiBFeMo.tdb" download>Download</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tiny muted" style="margin:14px 0 0">Files are in .tdb format.</p>
+  </section>
+
+  <section class="section" id="codes">
+    <h2 class="label">Codes</h2>
+
+    <div class="item">
+      <div class="main">
+        <h2>expCVM</h2>
+        <p style="color:var(--text-2);font-size:15px">A computational thermodynamics workbench for multicomponent alloys. It combines standard CALPHAD models (Redlich-Kister and the compound energy formalism) with the multicomponent cluster variation method, so short-range order enters phase equilibrium calculations directly.</p>
+        <ul>
+          <li>Global multiphase equilibrium from standard TDB databases, with no starting guesses needed.</li>
+          <li>Binary phase diagrams, ternary composition sections and Scheil solidification.</li>
+          <li>Thermodynamic assessment: fits CEF and CVM parameters to phase boundaries, enthalpies and activities.</li>
+          <li>Uncertainty quantification: Bayesian MCMC sampling, with confidence bands on phase boundaries.</li>
+          <li>Precipitation kinetics (KWN) and high-throughput alloy screening.</li>
+          <li>Desktop interface, command line and a Python client.</li>
+        </ul>
+        <p class="tiny muted" style="margin:0">Java &middot; Method: Jindal &amp; Lele, <i>Calphad</i> 89 (2025) 102825</p>
+      </div>
+      <div class="aside"><span class="st dv">In development</span></div>
+    </div>
+
+    <div class="item">
+      <div class="main">
+        <h2>expMCS</h2>
+        <p style="color:var(--text-2);font-size:15px">Equilibrium of crystalline phases using Monte Carlo simulations. It samples atomic configurations on a supercell from cluster expansion interactions.</p>
+        <ul>
+          <li>Canonical Metropolis and replica-exchange Monte Carlo, for binary to quaternary systems.</li>
+          <li>Enthalpy and heat capacity with error bars; Gibbs energy and entropy by thermodynamic integration.</li>
+          <li>Correlation functions, Warren-Cowley short-range order and the B2 long-range order parameter.</li>
+          <li>Temperature and composition scans, with ternary and quaternary composition maps.</li>
+          <li>Export of equilibrated atomic configurations.</li>
+        </ul>
+        <p class="tiny muted" style="margin:0">Java &middot; Cluster basis: Jindal &amp; Lele, <i>Calphad</i> 89 (2025) 102825</p>
+      </div>
+      <div class="aside"><span class="st dv">In development</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="teaching-material">
+    <h2 class="label">Tutorials and teaching material</h2>
+    <div class="grid-2">
+      <div>
+        <h3>CVM tutorial</h3>
+        <p style="color:var(--text-2);font-size:15px">A step-by-step introduction to the cluster variation method, with Prof. S. Lele.</p>
+        <span class="st dv">In development</span>
+      </div>
+      <div>
+        <h3>Materials Informatics notebooks</h3>
+        <p style="color:var(--text-2);font-size:15px">Python notebooks for the new <a href="Teaching.html#materials-informatics">Materials Informatics</a> course: materials data, feature engineering and ML.</p>
+        <span class="st dv">In development</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- BEGIN footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="fcol">Materials Modeling Lab<br>Department of Metallurgical Engineering<br>IIT (BHU), Varanasi 221005, India</div>
+    <div class="fcol"><a href="mailto:vjindal.met@iitbhu.ac.in">vjindal.met@iitbhu.ac.in</a><br>+91-542-7165640<br>Room 034, Met. Engg. Block &middot; <a href="Contact_Us.html">Contact</a></div>
+    <div class="fcol"><a href="News.html">News</a><br><a href="Lab_facilities.html">Lab facilities</a><br><a href="https://scholar.google.com/citations?user=IEVIvqEAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></div>
+    <div class="copy">Funded by SERB, DRDO, SRTMI-SAIL, I-DAPT Hub and IIT (BHU).</div>
+  </div>
+</footer>
+<!-- END footer -->
+</body>
+</html>

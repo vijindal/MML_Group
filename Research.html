@@ -1,201 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Research at the Materials Modeling Lab, IIT (BHU) — computational thermodynamics, high entropy alloys, machine learning in materials design, Ti-TiB composites, and atomistic simulations.">
-    <meta name="keywords" content="Materials Modeling Lab, IIT BHU, Research, Computational Thermodynamics, CALPHAD, CVM, High Entropy Alloys, Machine Learning, Ti-TiB">
-    <meta name="author" content="Materials Modeling Lab">
-    <title>Research | Materials Modeling Lab — IIT (BHU)</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link rel="canonical" href="https://vijindal.github.io/MML_Group/Research.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Materials Modeling Lab, IIT (BHU)">
-    <meta property="og:title" content="Research | Materials Modeling Lab — IIT (BHU)">
-    <meta property="og:description" content="Research at the Materials Modeling Lab, IIT (BHU) — computational thermodynamics, high entropy alloys, machine learning in materials design, Ti-TiB composites, and atomistic simulations.">
-    <meta property="og:url" content="https://vijindal.github.io/MML_Group/Research.html">
-    <meta property="og:image" content="https://vijindal.github.io/MML_Group/image/og-card.png">
-    <meta name="twitter:card" content="summary_large_image">
+<!-- BEGIN head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Materials Modeling Lab, IIT (BHU)</title>
+<meta name="description" content="Research programmes of the Materials Modeling Lab: thermodynamic theory and software, data-driven alloy design, and titanium materials for defence and biomedical applications.">
+<link rel="canonical" href="https://vijindal.github.io/MML_Group/Research.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Materials Modeling Lab, IIT (BHU)">
+<meta property="og:title" content="Research | Materials Modeling Lab, IIT (BHU)">
+<meta property="og:description" content="Research programmes of the Materials Modeling Lab: thermodynamic theory and software, data-driven alloy design, and titanium materials for defence and biomedical applications.">
+<meta property="og:url" content="https://vijindal.github.io/MML_Group/Research.html">
+<meta property="og:image" content="https://vijindal.github.io/MML_Group/image/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- END head -->
 </head>
 <body>
-    <div id="header"></div>
+<!-- BEGIN header -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Materials Modeling Lab <span>IIT (BHU) Varanasi</span></a>
+    <nav class="site-nav" aria-label="Main">
+    <a href="Research.html" aria-current="page">Research</a>
+    <a href="Software.html">Software &amp; Data</a>
+    <a href="Publications.html">Publications</a>
+    <a href="People.html">People</a>
+    <a href="Teaching.html">Teaching</a>
+    <a href="Openings.html">Join</a>
+    </nav>
+  </div>
+</header>
+<!-- END header -->
 
-    <main class="container my-5">
-        <h1>Research</h1>
-        <hr>
-        <p class="lead">The MML conducts advanced research in computational materials science, combining rigorous thermodynamic modelling with machine learning and experimental validation to design next-generation materials for defence, biomedical, and energy applications.</p>
+<main class="wrap">
 
-        <div class="row">
-            <!-- Sidebar -->
-            <div class="col-md-3 mb-4">
-                <div class="sidebar">
-                    <ul class="list-group">
-                        <li class="list-group-item"><a href="#ct">Computational Thermodynamics</a></li>
-                        <li class="list-group-item"><a href="#hea">High Entropy Alloys</a></li>
-                        <li class="list-group-item"><a href="#ml">Machine Learning in Materials</a></li>
-                        <li class="list-group-item"><a href="#titib">Ti-TiB Composites &amp; FGMs</a></li>
-                        <li class="list-group-item"><a href="#beta-ti">Beta-Ti Biomedical Alloys</a></li>
-                        <li class="list-group-item"><a href="#atomistic">Atomistic Simulations</a></li>
-                        <li class="list-group-item"><a href="#projects">Funded Projects</a></li>
-                    </ul>
-                </div>
-            </div>
+  <section class="page-intro">
+    <h1>Research</h1>
+    <p>Our work is organised in three programmes. They share one idea: a sound thermodynamic model is the best starting point for designing an alloy, whether the next step is a calculation, a learned model or a furnace.</p>
+  </section>
 
-            <!-- Content -->
-            <div class="col-md-9">
+  <section class="section split" id="theory">
+    <div class="side">
+      <div class="num">01</div>
+      <h2>Thermodynamic theory and software</h2>
+    </div>
+    <div class="body">
+      <p>We develop Gibbs energy models that capture short-range order in solid solutions. Our tools are the cluster variation method (CVM) and cluster expansion (CE), linked to CALPHAD databases. This work is part of Integrated Computational Materials Engineering (ICME).</p>
+      <p>We have assessed many binary systems with CE-CVM, including Cr-Mo, Nb-Ti, Nb-V, Nb-Zr, Ti-V and Ti-Zr. Our multicomponent CVM carries binary and ternary parameters into higher-order systems such as Nb-Ti-V-Zr. Current questions are how to add vibrational and volume effects, and how much to trust an assessed parameter.</p>
+      <p class="kv">Methods</p>
+      <p class="small"><a href="computational_thermodynamics.html">Computational thermodynamics</a> &middot; <a href="gibbs_cvm.html">Gibbs energy and CVM</a> &middot; <a href="Optimization.html">Thermodynamic assessment</a> &middot; <a href="data.html">First-principles data</a></p>
+      <p class="kv">Software and data</p>
+      <p class="small"><a href="Software.html">expCVM, expMCS and our .tdb databases</a></p>
+      <p class="kv">Key papers</p>
+      <p class="small" style="margin:0"><a href="https://doi.org/10.1016/j.calphad.2025.102825" rel="noopener">Multicomponent CVM for HEAs, <i>Calphad</i> 2025</a> &middot; <a href="https://doi.org/10.1007/s11669-022-00989-y" rel="noopener">CE-CVM for Ti-X alloys, <i>JPED</i> 2022</a></p>
+    </div>
+  </section>
 
-                <!-- 1. Computational Thermodynamics -->
-                <section id="ct" class="mb-5">
-                    <h2 class="section-title">Computational Thermodynamics</h2>
-                    <div class="row align-items-center mb-3">
-                        <div class="col-md-5 mb-3 mb-md-0">
-                            <img src="image/ct_1.jpg" alt="Computational Thermodynamics" class="img-fluid rounded shadow-sm">
-                        </div>
-                        <div class="col-md-7">
-                            <p>Our core research focus is the development of accurate Gibbs energy models for solid crystalline metal phases, with particular emphasis on modelling short-range ordering (SRO) effects using the <a href="gibbs_cvm.html">Cluster Variation Method (CVM)</a> and Cluster Expansion (CE) methods. This work is a vital component of Integrated Computational Materials Engineering (ICME).</p>
-                            <p>We develop algorithms for thermodynamic assessments and <a href="Optimization.html">CE-CVM-based optimisation</a> to predict phase diagrams and generate <a href="data.html">thermochemical databases</a> for novel materials systems including Ti-B-Fe-Mo and Nb-Ti-V-Zr. See the <a href="computational_thermodynamics.html">Computational Thermodynamics</a> page for full details.</p>
-                        </div>
-                    </div>
-                    <p><strong>Key publications:</strong>
-                        <a href="https://doi.org/10.1016/j.calphad.2025.102825" target="_blank" rel="noopener">Multicomponent CVM for HEAs, <em>Calphad</em> (2025)</a> &bull;
-                        <a href="https://doi.org/10.1007/s11669-022-00989-y" target="_blank" rel="noopener">CE-CVM for Ti-X alloys, <em>JPED</em> (2022)</a>
-                    </p>
-                </section>
+  <section class="section split" id="data">
+    <div class="side">
+      <div class="num">02</div>
+      <h2>Data-driven alloy design</h2>
+    </div>
+    <div class="body">
+      <p>We combine thermodynamic models with machine learning, DFT and experiments. The models stay physically consistent, and the learning fills gaps where data is scarce.</p>
+      <p>Current work covers hybrid CE-ML models for the enthalpy of mixing in refractory alloys, and hardness prediction in refractory high-entropy alloys. Earlier work used neural networks to link short-range order and enthalpy in Nb-Ti-V-Zr. Experiments on MoNbTaTiW alloys test the predictions.</p>
+      <p class="kv">Key papers</p>
+      <p class="small" style="margin:0"><a href="https://doi.org/10.1088/1361-651X/ae6ba1" rel="noopener">Hybrid CE-ML framework, <i>MSMSE</i> 2026</a> &middot; <a href="https://doi.org/10.1016/j.intermet.2026.109301" rel="noopener">Hardness in refractory HEAs, <i>Intermetallics</i> 2026</a> &middot; <a href="https://doi.org/10.1557/s43579-025-00736-7" rel="noopener">ML and DFT for hardness, <i>MRS Commun.</i> 2025</a> &middot; <a href="https://doi.org/10.1007/s11669-023-01055-x" rel="noopener">Neural network for SRO in NbTiVZr, <i>JPED</i> 2023</a></p>
+    </div>
+  </section>
 
-                <!-- 2. High Entropy Alloys -->
-                <section id="hea" class="mb-5">
-                    <h2 class="section-title">High Entropy Alloys</h2>
-                    <div class="row align-items-center mb-3">
-                        <div class="col-md-5 mb-3 mb-md-0">
-                            <img src="image/gibbs_cvm_2.jpg" alt="High Entropy Alloys" class="img-fluid rounded shadow-sm">
-                        </div>
-                        <div class="col-md-7">
-                            <p>We investigate the thermodynamics of compositionally complex alloys (CCA) and high-entropy alloys (HEA), with a focus on short-range ordering, phase stability, and alloy design. Our multicomponent CVM framework enables accurate modelling of SRO in systems such as Nb-Ti-V-Zr.</p>
-                            <p>Experimental work includes synthesis, heat treatment, and microstructural characterisation of refractory HEAs (MoNbTaTiW system), validated against DFT calculations and machine learning predictions.</p>
-                        </div>
-                    </div>
-                    <p><strong>Key publications:</strong>
-                        <a href="https://doi.org/10.1016/j.intermet.2026.109301" target="_blank" rel="noopener">Hardness in refractory HEAs, <em>Intermetallics</em> (2026)</a> &bull;
-                        <a href="https://doi.org/10.1007/s11669-023-01055-x" target="_blank" rel="noopener">Neural network for SRO in NbTiVZr, <em>JPED</em> (2023)</a>
-                    </p>
-                </section>
+  <section class="section split" id="titanium">
+    <div class="side">
+      <div class="num">03</div>
+      <h2>Titanium for defence and biomedical applications</h2>
+    </div>
+    <div class="body">
+      <p>We design and process titanium materials with help from thermodynamic calculations. This covers in-situ Ti-TiB composites, functionally graded armour composites, and low-modulus beta-Ti alloys for dental and orthopaedic implants. Processing routes include vacuum arc melting, spark plasma sintering and hot pressing.</p>
+      <p>Beta-Ti alloys suit implants because their elastic modulus is close to that of bone, which reduces stress shielding. New in 2026 is a reusable, MRI-compatible titanium applicator for HDR brachytherapy.</p>
+      <p class="kv">Facilities</p>
+      <p class="small"><a href="Lab_facilities.html">Hot press, arc melting, heat treatment, impact testing and computing</a> &middot; <a href="user_charges.html">Usage charges for external users</a></p>
+      <p class="kv">Key papers</p>
+      <p class="small" style="margin:0"><a href="https://doi.org/10.1007/s11665-026-13766-6" rel="noopener">Ti-TiB composites and FGMs, <i>JMEP</i> 2026</a> &middot; <a href="https://doi.org/10.1016/j.jalmes.2024.100132" rel="noopener">Hot pressing of Ti-TiB, <i>JAMS</i> 2024</a> &middot; <a href="https://doi.org/10.1016/j.actamat.2019.03.040" rel="noopener">CALPHAD-guided TiB alloy design, <i>Acta Mater.</i> 2019</a></p>
+    </div>
+  </section>
 
-                <!-- 3. Machine Learning -->
-                <section id="ml" class="mb-5">
-                    <h2 class="section-title">Machine Learning in Materials Design</h2>
-                    <div class="row align-items-center mb-3">
-                        <div class="col-md-5 mb-3 mb-md-0">
-                            <img src="image/data_2.jpg" alt="Machine Learning in Materials" class="img-fluid rounded shadow-sm">
-                        </div>
-                        <div class="col-md-7">
-                            <p>Recent work from the MML Group integrates machine learning with DFT and experimental data to predict materials properties in high-entropy alloys. A neural network model was developed to characterise the interplay between short-range ordering and enthalpy of mixing in the NbTiVZr system (<em>J. Phase Equilibria Diffus.</em>, 2023). More recently, an ML+DFT approach was demonstrated for Vickers hardness prediction in refractory HEAs (<em>MRS Communications</em>, 2025; <em>Intermetallics</em>, 2026).</p>
-                            <p>These efforts position the group at the intersection of traditional computational thermodynamics and modern data-driven materials science — a key attractor for the next generation of researchers.</p>
-                        </div>
-                    </div>
-                    <p><strong>Key publications:</strong>
-                        <a href="https://doi.org/10.1016/j.intermet.2026.109301" target="_blank" rel="noopener">Data-driven hardness in HEAs, <em>Intermetallics</em> (2026)</a> &bull;
-                        <a href="https://doi.org/10.1557/s43579-025-00736-7" target="_blank" rel="noopener">ML+DFT for hardness, <em>MRS Commun.</em> (2025)</a> &bull;
-                        <a href="https://doi.org/10.1088/1361-651X/ac3a16" target="_blank" rel="noopener">Data-driven CVM correlation functions, <em>MSMSE</em> (2022)</a>
-                    </p>
-                </section>
+  <section class="section split" id="atomistic">
+    <div class="side">
+      <h2 style="font-size:20px">Also: atomistic simulation</h2>
+    </div>
+    <div class="body">
+      <p>Molecular dynamics and Monte Carlo simulations give mechanistic insight that is hard to reach in experiments. Recent work covers strain-rate and size effects in magnesium single crystals, and phase transitions in copper under constrained compression.</p>
+      <p class="small" style="margin:0"><a href="https://doi.org/10.1007/s10853-026-12687-y" rel="noopener">Cu phase transition, <i>J. Mater. Sci.</i> 2026</a> &middot; <a href="https://doi.org/10.1007/s11665-025-12948-y" rel="noopener">Strain rate effects in Mg, <i>JMEP</i> 2026</a></p>
+    </div>
+  </section>
 
-                <!-- 4. Ti-TiB -->
-                <section id="titib" class="mb-5">
-                    <h2 class="section-title">Ti-TiB Composites &amp; Functionally Graded Materials</h2>
-                    <div class="row align-items-center mb-3">
-                        <div class="col-md-5 mb-3 mb-md-0">
-                            <img src="image/optimization_2.jpg" alt="Ti-TiB Composites" class="img-fluid rounded shadow-sm">
-                        </div>
-                        <div class="col-md-7">
-                            <p>We design and characterise Ti-TiB composites and Functionally Graded Armour Composite Materials (FGACMs) for defence and biomedical applications. CALPHAD-guided processing routes — vacuum arc melting, spark plasma sintering (SPS), and hot pressing — are used to tailor microstructure and properties.</p>
-                            <p>Funded by a DRDO–ARMREB grant (&#8377;91.66 Lakhs, 2020–2023), this work produced significant advances in densification behaviour, fracture toughness, and tribological performance of Ti-TiB-Fe systems.</p>
-                        </div>
-                    </div>
-                    <p><strong>Key publications:</strong>
-                        <a href="https://doi.org/10.1007/s11665-026-13766-6" target="_blank" rel="noopener">Ti-TiB FGMs — fracture behavior, <em>JMEP</em> (2026)</a> &bull;
-                        <a href="https://doi.org/10.1016/j.jalmes.2024.100132" target="_blank" rel="noopener">Hot-pressing of Ti-TiB, <em>JAMS</em> (2024)</a> &bull;
-                        <a href="https://doi.org/10.1016/j.actamat.2019.03.040" target="_blank" rel="noopener">CALPHAD-guided TiB alloy design, <em>Acta Mater.</em> (2019)</a>
-                    </p>
-                </section>
+  <section class="section" id="projects">
+    <h2>Projects</h2>
+    <h3 class="label" style="margin:20px 0 8px">Ongoing</h3>
+    <div class="table-box">
+      <table style="min-width:640px">
+        <thead><tr><th>Project</th><th>Funder</th><th class="nowrap">Period</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td>Reusable MRI-compatible titanium alloy applicator for intracavitary HDR brachytherapy</td><td>IIT(BHU) Challenge Grant, &#8377;40 lakh</td><td class="nowrap">2026&ndash;2028</td><td class="nowrap">PI</td></tr>
+          <tr><td>Commat: a physics-informed computational platform for AI-accelerated design of advanced engineering materials</td><td>I-DAPT Hub, &#8377;13.2 lakh</td><td class="nowrap">2026&ndash;2027</td><td class="nowrap">PI</td></tr>
+          <tr><td>Low-modulus beta-titanium alloy for dental and orthopaedic implants</td><td>IIT(BHU) Challenge Grant, &#8377;45 lakh</td><td class="nowrap">2025&ndash;2027</td><td class="nowrap">Co-PI</td></tr>
+          <tr><td>Molten metal electrolysis: an alternate route of steelmaking</td><td>SRTMI-SAIL, New Delhi</td><td class="nowrap">2025&ndash;</td><td class="nowrap">Co-PI</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="label" style="margin:32px 0 8px">Completed</h3>
+    <div class="table-box">
+      <table style="min-width:640px">
+        <thead><tr><th>Project</th><th>Funder</th><th class="nowrap">Period</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td>Development of functionally graded armour composite materials</td><td>DRDO-ARMREB, &#8377;91.66 lakh</td><td class="nowrap">2020&ndash;2023</td><td class="nowrap">PI</td></tr>
+          <tr><td>Role of short-range ordering in designing high entropy alloys</td><td>SERB CRG/2019/000430, &#8377;41.36 lakh</td><td class="nowrap">2019&ndash;2022</td><td class="nowrap">PI</td></tr>
+          <tr><td>Development of low-cost beta-Ti alloy for biomedical applications</td><td>SERB Core Research Grant, &#8377;40.50 lakh</td><td class="nowrap">2020&ndash;2023</td><td class="nowrap">Co-PI</td></tr>
+          <tr><td>Phase diagrams and thermodynamics of the Ti-Hf-Zr system using CVM</td><td>IIT(BHU) Seed Grant</td><td class="nowrap">2018&ndash;2020</td><td></td></tr>
+          <tr><td>Free energy minimisation in binary alloys via genetic algorithms</td><td>UGC XI-Plan grant for new faculty</td><td class="nowrap">2012</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-                <!-- 5. Beta-Ti -->
-                <section id="beta-ti" class="mb-5">
-                    <h2 class="section-title">Beta-Titanium Biomedical Alloys</h2>
-                    <div class="row align-items-center mb-3">
-                        <div class="col-md-5 mb-3 mb-md-0">
-                            <img src="image/ct_2.jpg" alt="Beta-Titanium Alloys" class="img-fluid rounded shadow-sm">
-                        </div>
-                        <div class="col-md-7">
-                            <p>Low-modulus beta-titanium alloys are ideal for dental and orthopaedic implants because their elastic modulus closely matches human bone, reducing stress-shielding. We use thermodynamic modelling (CALPHAD, DFT, CE-CVM) to design beta-Ti alloy compositions with optimal elastic properties and biocompatibility.</p>
-                            <p>An ongoing IIT(BHU) Challenge Grant project (&#8377;45 Lakhs, 2025–2027) is developing beta-Ti alloys for dental and orthopaedic applications, in collaboration with colleagues in the Department of Metallurgical Engineering.</p>
-                            <p>A new IIT(BHU) Challenge Grant project (&#8377;40 Lakhs, sanctioned November 2026) is developing a reusable, MRI-compatible titanium alloy applicator for HDR brachytherapy.</p>
-                        </div>
-                    </div>
-                </section>
+</main>
 
-                <!-- 6. Atomistic Simulations -->
-                <section id="atomistic" class="mb-5">
-                    <h2 class="section-title">Atomistic Simulations</h2>
-                    <div class="row align-items-center mb-3">
-                        <div class="col-md-5 mb-3 mb-md-0">
-                            <img src="image/data_4.jpg" alt="Atomistic Simulations" class="img-fluid rounded shadow-sm">
-                        </div>
-                        <div class="col-md-7">
-                            <p>Molecular dynamics (MD) and Monte Carlo (MC) simulations are employed to study phase transitions, dislocation evolution, and alloy thermodynamics at the atomic scale. Recent work has examined strain-rate and size effects on deformation and phase transformation in Mg single crystals, and Cu phase transitions under constrained compression.</p>
-                            <p>These simulations complement our thermodynamic modelling and DFT work, providing mechanistic insight into materials behaviour that is difficult to access experimentally.</p>
-                        </div>
-                    </div>
-                    <p><strong>Key publications:</strong>
-                        <a href="https://doi.org/10.1007/s10853-026-12687-y" target="_blank" rel="noopener">Atomistic simulation of Cu, <em>J. Mater. Sci.</em> (2026)</a> &bull;
-                        <a href="https://doi.org/10.1007/s11665-025-12948-y" target="_blank" rel="noopener">Strain rate effects in Mg, <em>JMEP</em> (2026)</a>
-                    </p>
-                </section>
-
-                <!-- Funded Projects -->
-                <section id="projects" class="mb-5">
-                    <h2 class="section-title">Funded Projects</h2>
-                    <div class="card">
-                        <div class="card-body">
-                            <h5>Ongoing</h5>
-                            <ul>
-                                <li><strong>Development of a Titanium Alloy-Based Reusable MRI-Compatible Intracavitary HDR Brachytherapy Applicator</strong> &ndash; IIT(BHU) Challenge Grant, &#8377;40 Lakhs (sanctioned November 2026, two years). Principal Investigator.</li>
-                                <li><strong>Commat: A Physics-Informed Computational Platform for AI-Accelerated Design of Advanced Engineering Materials</strong> &ndash; I-DAPT Hub, &#8377;13.2 Lakhs (November 2026&ndash;December 2027). Principal Investigator.</li>
-                                <li><strong>Development of Low Modulus Beta-Titanium Alloy for Dental and Orthopedic Implant Applications</strong> — IIT(BHU) Challenge Grant, &#8377;45 Lakhs (July 2025–March 2027). Co-PI.</li>
-                                <li><strong>Molten Metal Electrolysis — An Alternate Route of Steelmaking</strong> — SRTMI–SAIL, New Delhi (June 2025–Present). Co-PI.</li>
-                            </ul>
-                            <h5 class="mt-3">Completed</h5>
-                            <ul>
-                                <li><strong>Development of Functionally Graded Armor Composites (FGACs) Materials</strong> — DRDO–ARMREB, &#8377;91.66 Lakhs (2020–2023). Principal Investigator.</li>
-                                <li><strong>Role of Short Range Ordering in Designing High Entropy Alloys</strong> — SERB Core Research Grant (CRG/2019/000430), &#8377;41.36 Lakhs (2019–2022). Principal Investigator.</li>
-                                <li><strong>Development of Low-Cost &beta;-Ti Alloy for Biomedical Applications</strong> — SERB Core Research Grant, &#8377;40.50 Lakhs (2020–2023). Co-PI.</li>
-                                <li><strong>Phase-diagrams and thermodynamic investigations of Ti-Hf-Zr system using CVM</strong> — IIT(BHU) Seed Grant (2018–2020).</li>
-                                <li><strong>Free Energy Minimisation in Binary Alloys via Genetic Algorithms</strong> — UGC XI-Plan Research Grant for New Faculty (2012).</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="text-center mt-4">
-                    <h2>Interested in Collaborating?</h2>
-                    <p>We welcome research collaborations and student applications. Visit our <a href="Openings.html">Openings</a> page or <a href="Contact_Us.html">contact us</a> directly.</p>
-                    <a href="Openings.html" class="btn btn-primary">View Openings</a>
-                </section>
-
-            </div>
-        </div>
-    </main>
-
-    <div id="footer"></div>
-
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
-    <script>
-        fetch('header.html').then(r => r.text()).then(d => document.getElementById('header').innerHTML = d);
-        fetch('footer.html').then(r => r.text()).then(d => document.getElementById('footer').innerHTML = d);
-    </script>
+<!-- BEGIN footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="fcol">Materials Modeling Lab<br>Department of Metallurgical Engineering<br>IIT (BHU), Varanasi 221005, India</div>
+    <div class="fcol"><a href="mailto:vjindal.met@iitbhu.ac.in">vjindal.met@iitbhu.ac.in</a><br>+91-542-7165640<br>Room 034, Met. Engg. Block &middot; <a href="Contact_Us.html">Contact</a></div>
+    <div class="fcol"><a href="News.html">News</a><br><a href="Lab_facilities.html">Lab facilities</a><br><a href="https://scholar.google.com/citations?user=IEVIvqEAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></div>
+    <div class="copy">Funded by SERB, DRDO, SRTMI-SAIL, I-DAPT Hub and IIT (BHU).</div>
+  </div>
+</footer>
+<!-- END footer -->
 </body>
 </html>
