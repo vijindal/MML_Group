@@ -1,0 +1,14 @@
+# Local agent / IDE settings
+.claude/settings.local.json
+.vscode/launch.json
+
+# Build / staging output
+_site/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS files
+.DS_Store
+Thumbs.db

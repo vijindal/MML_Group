@@ -75,8 +75,10 @@ PAGES = {
                   "thermodynamic modelling.", "Research.html", True),
     "Optimization.html": ("Thermodynamic assessment and databases", "Thermodynamic assessments with "
                           "CE-CVM and the resulting databases.", "Research.html", True),
-    # poster.html keeps its own head and styles; only header and footer are shared.
-    "poster.html": (None, None, "Research.html", False),
+    "poster.html": ("Research Poster: Multicomponent CVM for HEAs",
+                    "Research poster: Multicomponent cluster variation method for high entropy alloys, "
+                    "V. Jindal and S. Lele, Calphad 89 (2025) 102825.",
+                    "Research.html", True),
 }
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
