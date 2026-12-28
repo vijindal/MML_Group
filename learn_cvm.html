@@ -5,12 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn the Cluster Variation Method (CVM) | Materials Modeling Lab, IIT (BHU)</title>
-<meta name="description" content="A concise, interactive beginner tutorial on the Cluster Variation Method (CVM) for binary alloys covering K-B coefficients, orthogonal basis, ordered BCC_B2, the CVCF basis, and internal equilibria.">
+<meta name="description" content="A gentle, step-by-step beginner tutorial on the Cluster Variation Method (CVM) for binary alloys, with worked numerical examples, interactive sliders, and self-check exercises.">
 <link rel="canonical" href="https://vijindal.github.io/MML_Group/learn_cvm.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Materials Modeling Lab, IIT (BHU)">
 <meta property="og:title" content="Learn the Cluster Variation Method (CVM) | Materials Modeling Lab, IIT (BHU)">
-<meta property="og:description" content="A concise, interactive beginner tutorial on the Cluster Variation Method (CVM) for binary alloys: K-B coefficients, orthogonal basis, ordered BCC_B2, and the CVCF basis.">
+<meta property="og:description" content="A gentle, step-by-step beginner tutorial on the Cluster Variation Method (CVM) with worked examples, interactive calculators, and exercises.">
 <meta property="og:url" content="https://vijindal.github.io/MML_Group/learn_cvm.html">
 <meta property="og:image" content="https://vijindal.github.io/MML_Group/image/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,27 +25,37 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
   onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
 <style>
-  .cvm-doc { max-width: 780px; margin: 0 auto; padding: 48px 0 64px; }
+  .cvm-doc { max-width: 760px; margin: 0 auto; padding: 48px 0 64px; }
+  .cvm-badge { display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 12px; background: var(--accent-bg); color: var(--accent); font-weight: 500; margin-bottom: 10px; }
   .cvm-toc { background: #f8fafc; border: 1px solid var(--rule); border-radius: 6px; padding: 18px 22px; margin: 24px 0 36px; }
   .cvm-toc .label { margin-bottom: 10px; }
-  .cvm-toc ol { margin: 0; padding-left: 1.25em; columns: 2; gap: 28px; font-size: 14px; }
-  @media (max-width: 640px) { .cvm-toc ol { columns: 1; } }
-  .cvm-sec { border-top: 1px solid var(--rule); padding-top: 32px; margin-top: 32px; }
+  .cvm-toc ol { margin: 0; padding-left: 1.3em; font-size: 14.5px; line-height: 1.85; }
+  .cvm-sec { border-top: 1px solid var(--rule); padding-top: 34px; margin-top: 34px; }
   .cvm-sec:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
-  .cvm-note { border-left: 3px solid var(--accent); background: var(--accent-bg); padding: 12px 16px; border-radius: 0 4px 4px 0; font-size: 14.5px; margin: 18px 0; }
+  .cvm-step-tag { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
   .cvm-eq { overflow-x: auto; padding: 6px 0; margin: 14px 0; }
+  .cvm-note { border-left: 3px solid var(--accent); background: var(--accent-bg); padding: 13px 17px; border-radius: 0 4px 4px 0; font-size: 14.5px; margin: 18px 0; }
+  .cvm-example { border: 1px solid var(--rule); border-left: 3px solid #0f766e; background: #f4fbfa; padding: 14px 18px; border-radius: 0 6px 6px 0; margin: 20px 0; font-size: 15px; }
+  .cvm-example strong.tag { color: #0f766e; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+  details.cvm-ex { border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; padding: 12px 16px; margin: 20px 0; }
+  details.cvm-ex summary { cursor: pointer; font-weight: 600; color: var(--ink); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details.cvm-ex summary::-webkit-details-marker { display: none; }
+  details.cvm-ex summary::after { content: "Show solution"; font-size: 12.5px; font-weight: 500; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 2px 8px; }
+  details.cvm-ex[open] summary::after { content: "Hide solution"; }
+  details.cvm-ex .ex-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule-soft); font-size: 15px; }
+  .cvm-ex-prompt { font-size: 15px; margin: 8px 0 4px; color: var(--text-2); }
+  .cvm-tbl-wrap { overflow-x: auto; margin: 16px 0 22px; }
+  table.cvm-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.cvm-tbl th, table.cvm-tbl td { border: 1px solid var(--rule); padding: 8px 10px; text-align: center; }
+  table.cvm-tbl th { background: #f3f6fa; font-weight: 600; color: var(--ink); }
+  table.cvm-tbl td.left { text-align: left; }
   .cvm-fig { margin: 22px 0; text-align: center; }
   .cvm-fig img { margin: 0 auto; border: 1px solid var(--rule-soft); border-radius: 4px; background: #fff; }
   .cvm-fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
-  .cvm-tbl-wrap { overflow-x: auto; margin: 16px 0 22px; }
-  table.cvm-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
-  table.cvm-tbl th, table.cvm-tbl td { border: 1px solid var(--rule); padding: 7px 10px; text-align: center; }
-  table.cvm-tbl th { background: #f3f6fa; font-weight: 600; color: var(--ink); }
-  table.cvm-tbl td.left { text-align: left; }
   /* Interactive widgets */
   .cvm-widget { border: 1px solid var(--rule); border-radius: 6px; padding: 18px 20px; background: #fcfdff; margin: 22px 0; }
-  .cvm-widget h4 { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
-  .cvm-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .cvm-widget h4 { font-family: var(--sans); font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  .cvm-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .cvm-btn { font-family: var(--sans); font-size: 13px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 4px; background: #fff; color: var(--text); cursor: pointer; }
   .cvm-btn:hover { border-color: var(--accent); }
   .cvm-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -55,14 +65,18 @@
   .cvm-slider input[type=range] { width: 100%; accent-color: var(--accent); }
   .cvm-readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 13.5px; }
   @media (max-width: 600px) { .cvm-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .cvm-stat { background: #fff; border: 1px solid var(--rule-soft); border-radius: 4px; padding: 8px 10px; }
+  .cvm-stat { background: #fff; border: 1px solid var(--rule-soft); border-radius: 4px; padding: 9px 11px; }
   .cvm-stat .k { color: var(--muted); font-size: 12px; }
-  .cvm-stat .v { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .cvm-warn { margin-top: 10px; font-size: 13px; padding: 8px 12px; border-radius: 4px; }
-  .cvm-warn.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-  .cvm-warn.bad { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+  .cvm-stat .v { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; margin-top: 2px; }
   .cvm-step-log { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: #fff; border: 1px solid var(--rule-soft); border-radius: 4px; padding: 10px 12px; line-height: 1.7; }
-  .cvm-badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 12px; background: var(--accent-bg); color: var(--accent); font-weight: 500; margin-bottom: 10px; }
+  .cvm-roadmap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+  @media (max-width: 640px) { .cvm-roadmap { grid-template-columns: 1fr; } }
+  .cvm-card { border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; background: #fff; }
+  .cvm-card strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 15px; }
+  .cvm-card p { margin: 0; font-size: 14px; color: var(--text-2); }
+  .cvm-bar-wrap { margin-top: 14px; font-size: 13px; color: var(--text-2); }
+  .cvm-bar { display: flex; height: 22px; border-radius: 4px; overflow: hidden; border: 1px solid var(--rule); margin-top: 6px; }
+  .cvm-bar div { display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; }
 </style>
 </head>
 <body>
@@ -85,361 +99,433 @@
 <main class="wrap">
   <article class="cvm-doc">
     <a class="back" href="gibbs_cvm.html">&larr; Gibbs energy &amp; CVM research</a>
-    <div style="margin-top:14px;"><span class="cvm-badge">Interactive Guide &middot; Binary Alloys</span></div>
+    <div style="margin-top:14px;"><span class="cvm-badge">Beginner&rsquo;s Lesson &middot; Part 1</span></div>
     <h1>Learning the Cluster Variation Method (CVM)</h1>
     <p class="lead">
-      A concise, step-by-step introduction to the Cluster Variation Method for binary ($A$–$B$)
-      alloys—from basic entropy counting and Barker&rsquo;s recursion to ordered $\mathrm{BCC\_B2}$
-      and the CVCF basis.
+      A slow, first-principles introduction for students meeting CVM for the first time.
+      By the end of this page, you will be able to derive and solve the pair (quasichemical)
+      CVM model by hand and understand why larger clusters are needed.
     </p>
 
     <div class="cvm-note">
-      <strong>Scope:</strong> This page is a trimmed, web-friendly edition focusing on <strong>binary alloys</strong>
-      in both the classical <strong>orthogonal basis</strong> and the <strong>CVCF basis</strong>
-      (implemented in <em>expcvm10</em>). Multicomponent extensions ($K \ge 3$) and companion Python
-      notebooks will be added in a future update.
+      <strong>How to read this page:</strong> Take one step at a time, follow each worked
+      example with a pen, and try every exercise <em>before</em> clicking <strong>Show solution</strong>.
+      No prior knowledge of cluster expansions or statistical mechanics is assumed beyond
+      basic thermodynamics ($G = H - TS$).
     </div>
 
-    <nav class="cvm-toc" aria-label="Tutorial contents">
-      <div class="label">On this page</div>
+    <nav class="cvm-toc" aria-label="Lesson roadmap">
+      <div class="label">Lesson roadmap</div>
       <ol>
-        <li><a href="#why-cvm">Why CVM?</a></li>
-        <li><a href="#kb">Entropy &amp; K–B Coefficients</a></li>
-        <li><a href="#orthogonal">Orthogonal Basis &amp; C-Matrix</a></li>
-        <li><a href="#bcc-a2-b2">Disordered A2 &amp; Ordered B2</a></li>
-        <li><a href="#cvcf">The CVCF Basis</a></li>
-        <li><a href="#equilibria">Internal Equilibria</a></li>
-        <li><a href="#refs">Key References</a></li>
+        <li><a href="#problem">Start small: What are we trying to calculate?</a></li>
+        <li><a href="#random">Step 1: Random mixing (Bragg–Williams)</a></li>
+        <li><a href="#pairs">Step 2: Adding bond correlations (pair probabilities)</a></li>
+        <li><a href="#overlap">Step 3: Avoiding double counting (the core idea of CVM)</a></li>
+        <li><a href="#quasichemical">Step 4: Energy + entropy = the quasichemical model</a></li>
+        <li><a href="#orthogonal">Step 5: A compact notation (the orthogonal basis)</a></li>
+        <li><a href="#next">Where to go next (Part 2 preview)</a></li>
       </ol>
     </nav>
 
-    <!-- 1. WHY CVM -->
-    <section id="why-cvm" class="cvm-sec">
-      <h2>1. Why Do We Need the Cluster Variation Method?</h2>
+    <!-- 0. START SMALL -->
+    <section id="problem" class="cvm-sec">
+      <div class="cvm-step-tag">Before you begin</div>
+      <h2>Start Small: What Are We Trying to Calculate?</h2>
       <p>
-        When $A$ and $B$ atoms share a crystal lattice, the configurational entropy $S_{mc}$ and
-        enthalpy $H_{mc}$ depend on how atoms arrange themselves around one another. Even in a
-        &ldquo;disordered&rdquo; alloy, atoms rarely sit completely at random: unlike atoms may attract
-        (producing <em>short-range order</em>, SRO, and eventually ordered superlattices at lower
-        temperature), or like atoms may cluster (producing phase separation).
+        Imagine mixing two metals, <strong>A</strong> and <strong>B</strong>, on a crystal lattice
+        with $N$ atomic sites. At temperature $T$, the alloy settles into the arrangement that
+        minimizes the Gibbs energy of mixing:
+      </p>
+      <div class="cvm-eq">$$G_{mc} = H_{mc} - T S_{mc}$$</div>
+      <p>
+        Here $H_{mc}$ is the <strong>enthalpy of mixing</strong> (how strongly atoms like or dislike
+        their neighbours), and $S_{mc}$ is the <strong>configurational entropy of mixing</strong>
+        (how many different ways we can arrange the A and B atoms on the lattice).
       </p>
       <p>
-        The <strong>Cluster Variation Method (CVM)</strong>, introduced by Kikuchi (1951), provides a
-        systematic hierarchy of variational approximations:
+        If a crystal has $N$ sites and each site holds either A or B, there are $2^N$ possible
+        arrangements. For just $N = 4$ sites, $2^4 = 16$ arrangements—tiny! For a real mole of
+        metal ($N \approx 6 \times 10^{23}$), counting every arrangement directly is completely
+        impossible. We need a clever approximation. That approximation is the
+        <strong>Cluster Variation Method (CVM)</strong>, introduced by Kikuchi (1951).
       </p>
-      <ul>
-        <li><strong>Point (Bragg–Williams) approximation:</strong> ignores all atomic correlations; treats every bond as a random product of compositions.</li>
-        <li><strong>Pair (Guggenheim–Bethe / quasichemical) approximation:</strong> captures nearest-neighbour correlations, but struggles with the geometry of close-packed lattices such as fcc.</li>
-        <li><strong>Tetrahedral approximation:</strong> uses a compact four-site basic cluster (regular tetrahedron for fcc; irregular tetrahedron for bcc) and accurately reproduces order–disorder phase-diagram topologies such as Cu–Au.</li>
-      </ul>
+
+      <details class="cvm-ex">
+        <summary>Exercise 1: Counting microstates at fixed composition</summary>
+        <p class="cvm-ex-prompt">
+          Suppose you have a tiny crystal of $N = 4$ sites occupied by exactly <strong>two A atoms
+          and two B atoms</strong> ($x_A = x_B = 0.5$). How many distinct arrangements exist?
+        </p>
+        <div class="ex-body">
+          <p>We choose 2 sites out of 4 to hold A atoms (the remaining 2 automatically hold B):</p>
+          <div class="cvm-eq">$$W = \binom{4}{2} = \frac{4!}{2!\,2!} = \frac{24}{4} = 6 \text{ arrangements.}$$</div>
+          <p>
+            Explicitly: <code>AABB</code>, <code>ABAB</code>, <code>ABBA</code>, <code>BAAB</code>,
+            <code>BABA</code>, and <code>BBAA</code>. Notice that some arrangements have more
+            <strong>A–B bonds</strong> than others—that difference is exactly what CVM captures!
+          </p>
+        </div>
+      </details>
     </section>
 
-    <!-- 2. ENTROPY & K-B COEFFICIENTS -->
-    <section id="kb" class="cvm-sec">
-      <h2>2. Entropy Functional &amp; Kikuchi–Barker (K–B) Coefficients</h2>
+    <!-- 1. RANDOM MIXING -->
+    <section id="random" class="cvm-sec">
+      <div class="cvm-step-tag">Step 1</div>
+      <h2>Random Mixing (the Bragg–Williams Approximation)</h2>
       <p>
-        CVM approximates the exact $N$-site entropy by truncating correlations beyond a chosen
-        <strong>basic (maximal) cluster</strong> $\alpha$ and grouping symmetry-equivalent subclusters
-        into orbits. Per mole of lattice sites:
+        The simplest possible guess is to ignore all atomic preferences and assume every site is
+        occupied independently at random with probability $x_A$ (for A) or $x_B$ (for B), where
+        $x_A + x_B = 1$.
       </p>
+      <p>
+        In that case, the probability of finding a specific atom on a single site is just the
+        <strong>point probability</strong>:
+      </p>
+      <div class="cvm-eq">$$\rho_1^A = x_A, \qquad \rho_1^B = x_B$$</div>
+      <p>
+        And the configurational entropy of mixing per mole of sites is the familiar
+        <strong>ideal (Bragg–Williams) entropy</strong>:
+      </p>
+      <div class="cvm-eq">$$S_1 = -R\left(x_A \ln x_A + x_B \ln x_B\right)$$</div>
+      <p>
+        For an equiatomic alloy ($x_A = x_B = 0.5$), $S_1 = -R(0.5\ln 0.5 + 0.5\ln 0.5) = R\ln 2 \approx 5.76\;\text{J mol}^{-1}\text{K}^{-1}$.
+      </p>
+      <p>
+        <strong>What is the catch?</strong> If A and B strongly attract each other, then in reality
+        an A atom will usually be surrounded by B atoms—the alloy is <em>not</em> random!
+        Bragg–Williams misses this <strong>short-range order (SRO)</strong> completely.
+        To capture SRO, we have to look at <em>pairs</em> of neighbouring sites.
+      </p>
+
+      <details class="cvm-ex">
+        <summary>Exercise 2: Ideal entropy of a dilute-ish alloy</summary>
+        <p class="cvm-ex-prompt">
+          Compute the ideal (point) entropy $S_1 / R$ for a binary alloy with $x_B = 0.25$
+          ($x_A = 0.75$). Is it larger or smaller than at $x_B = 0.50$?
+        </p>
+        <div class="ex-body">
+          <div class="cvm-eq">$$\frac{S_1}{R} = -(0.75 \ln 0.75 + 0.25 \ln 0.25) = -(-0.2158 - 0.3466) = 0.5623$$</div>
+          <p>
+            This is <strong>smaller</strong> than $S_1/R = \ln 2 = 0.6931$ at $x_B = 0.50$, because
+            there are fewer ways to arrange an unequal mix of A and B atoms.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 2. PAIR PROBABILITIES -->
+    <section id="pairs" class="cvm-sec">
+      <div class="cvm-step-tag">Step 2</div>
+      <h2>Adding Bond Correlations: Pair Probabilities</h2>
+      <p>
+        Pick a nearest-neighbour bond $(i, j)$ at random in a disordered crystal. There are four
+        possible occupations: <strong>AA</strong>, <strong>AB</strong>, <strong>BA</strong>, and
+        <strong>BB</strong>. Call their probabilities $\rho_{AA}, \rho_{AB}, \rho_{BA}, \rho_{BB}$.
+        In a disordered crystal, sites $i$ and $j$ are equivalent, so $\rho_{AB} = \rho_{BA}$.
+      </p>
+      <p>These probabilities cannot take arbitrary values. They obey two common-sense rules:</p>
       <div class="cvm-eq">
-        $$S_{mc} = -R \sum_{j=1}^{\alpha} m_j \gamma_j \sum_{\sigma_j} \rho_j(\sigma_j) \ln \rho_j(\sigma_j)$$
+        $$\text{Normalization:}\quad \rho_{AA} + 2\rho_{AB} + \rho_{BB} = 1$$
+      </div>
+      <div class="cvm-eq">
+        $$\text{Reduction to points:}\quad \rho_{AA} + \rho_{AB} = x_A, \qquad \rho_{AB} + \rho_{BB} = x_B$$
       </div>
       <p>
-        Here $m_j$ is the multiplicity of cluster type $j$ per lattice site, $\rho_j(\sigma_j)$ is the
-        probability of observing configuration $\sigma_j$ on cluster $j$, and the integers $\gamma_j$
-        are the <strong>Kikuchi–Barker (K–B) overlap correction coefficients</strong>.
-        Setting $\gamma_\alpha = 1$ for the maximal cluster, every lower-order coefficient follows from
-        <strong>Barker&rsquo;s recursion equation</strong>:
+        Why does reduction hold? Because if site $i$ holds an A atom (probability $x_A$), its
+        neighbour $j$ must hold either A (giving an AA bond) or B (giving an AB bond)!
+      </p>
+      <div class="cvm-example">
+        <strong class="tag">Worked example &middot; Three states at $x_A = x_B = 0.5$</strong>
+        At $x_A = x_B = 0.5$, the reduction rules give $\rho_{AA} = \rho_{BB} = 0.5 - \rho_{AB}$.
+        So <strong>one single number</strong> ($\rho_{AB}$) describes the entire bond state:
+        <div class="cvm-tbl-wrap" style="margin:10px 0 2px;">
+          <table class="cvm-tbl">
+            <thead>
+              <tr><th>Physical picture</th><th>$\rho_{AB}$</th><th>$\rho_{AA}$</th><th>$\rho_{BB}$</th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="left">Clustering (like attracts like)</td><td>0.10</td><td>0.40</td><td>0.40</td><td>Few A–B bonds</td></tr>
+              <tr><td class="left">Random (Bragg–Williams)</td><td>0.25</td><td>0.25</td><td>0.25</td><td>$x_A x_B = 0.25$</td></tr>
+              <tr><td class="left">Ordering (unlike attracts unlike)</td><td>0.40</td><td>0.10</td><td>0.10</td><td>Many A–B bonds</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <details class="cvm-ex">
+        <summary>Exercise 3: Using the reduction rules</summary>
+        <p class="cvm-ex-prompt">
+          An alloy has $x_B = 0.40$ ($x_A = 0.60$) and measured nearest-neighbour bond fraction
+          $\rho_{AB} = 0.30$. Find $\rho_{AA}$ and $\rho_{BB}$. Is this alloy ordering or
+          clustering?
+        </p>
+        <div class="ex-body">
+          <p>Using the reduction rules:</p>
+          <div class="cvm-eq">$$\rho_{AA} = x_A - \rho_{AB} = 0.60 - 0.30 = 0.30, \qquad \rho_{BB} = x_B - \rho_{AB} = 0.40 - 0.30 = 0.10$$</div>
+          <p>
+            Check normalization: $0.30 + 2(0.30) + 0.10 = 1.00$ &check;<br>
+            Compare to the random value $x_A x_B = 0.60 \times 0.40 = 0.24$. Because
+            $\rho_{AB} = 0.30 &gt; 0.24$, there are <em>more</em> A–B bonds than random, so the
+            alloy shows an <strong>ordering tendency</strong>.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 3. AVOIDING DOUBLE COUNTING -->
+    <section id="overlap" class="cvm-sec">
+      <div class="cvm-step-tag">Step 3</div>
+      <h2>Avoiding Double Counting: The Core Idea of CVM</h2>
+      <p>
+        Now suppose we want the entropy in terms of pairs. The entropy of a single isolated pair
+        $(i, j)$ is
+      </p>
+      <div class="cvm-eq">$$S_2 = -R\left(\rho_{AA}\ln\rho_{AA} + 2\rho_{AB}\ln\rho_{AB} + \rho_{BB}\ln\rho_{BB}\right)$$</div>
+      <p>
+        <strong>Wait!</strong> Can we just multiply $S_2$ by the number of bonds per site, $m_p$?
+        <em>No!</em> Because neighbouring bonds <strong>share atoms</strong>. If we add up $S_2$ for
+        every bond, we count each single atom&rsquo;s entropy over and over again!
+      </p>
+      <p>
+        Here is Kikuchi&rsquo;s brilliant trick (written formally by Morita, 1972 and de Fontaine, 1994).
+        Split the entropy of a pair into its two point entropies <em>plus</em> a pure bond-correlation
+        correction $s_2$:
+      </p>
+      <div class="cvm-eq">$$S_2 = S_1 + S_1 + s_2 \quad \Longrightarrow \quad s_2 = S_2 - 2 S_1$$</div>
+      <p>
+        Now add $S_1$ once per lattice site, and add $s_2$ once per bond ($m_p$ bonds per site):
       </p>
       <div class="cvm-eq">
-        $$m_i = \sum_{j=0}^{\alpha-i} m_{\alpha-j}\, n_{\alpha-j}^{i}\, \gamma_{\alpha-j}, \qquad i = 1, 2, \ldots, \alpha$$
+        $$\frac{S_N}{N} = 1 \cdot S_1 + m_p \cdot s_2 = S_1 + m_p (S_2 - 2 S_1) = m_p S_2 - (2m_p - 1) S_1$$
       </div>
       <p>
-        where $n_j^v$ is the number of subclusters of type $v$ contained inside one cluster of type $j$.
-        A quick sanity check is always the <strong>uncorrelated (random) limit</strong>, where
-        $S_j = r_j S_1$ ($r_j$ = number of sites in cluster $j$), so the weighted sum must collapse
-        exactly to $S_N/N = S_1$.
+        Look how simple and beautiful that is! Check the <strong>random limit</strong> where
+        $S_2 = 2 S_1$:
+      </p>
+      <div class="cvm-eq">$$\frac{S_N}{N} = m_p(2 S_1) - (2m_p - 1) S_1 = (2m_p - 2m_p + 1) S_1 = S_1 \;\checkmark$$</div>
+      <p>
+        The double-counted point entropies cancel <em>exactly</em>. The integers in front of each
+        partial entropy are written $m_j \gamma_j$, where $\gamma_j$ are the
+        <strong>Kikuchi–Barker (K–B) coefficients</strong>.
       </p>
 
       <div class="cvm-widget" id="kb-widget">
-        <h4>Interactive: Barker&rsquo;s Recursion Walkthrough</h4>
+        <h4>Interactive: Check the Overlap Formula Across Lattices</h4>
         <div class="cvm-controls">
-          <button type="button" class="cvm-btn active" data-kb="bcc_a2">bcc (A2) Tetrahedron</button>
-          <button type="button" class="cvm-btn" data-kb="fcc_a1">fcc (A1) Tetrahedron</button>
-          <button type="button" class="cvm-btn" data-kb="bcc_pair">bcc (A2) Pair</button>
-          <button type="button" class="cvm-btn" data-kb="tri_2d">2D Triangle (CP-Net)</button>
-        </div>
-        <div class="cvm-tbl-wrap" style="margin:8px 0 12px;">
-          <table class="cvm-tbl" id="kb-table"></table>
+          <button type="button" class="cvm-btn active" data-kb="chain">1D Chain (pair)</button>
+          <button type="button" class="cvm-btn" data-kb="bcc_pair">bcc (pair)</button>
+          <button type="button" class="cvm-btn" data-kb="fcc_pair">fcc (pair)</button>
         </div>
         <div class="cvm-step-log" id="kb-log"></div>
       </div>
 
-      <figure class="cvm-fig">
-        <img src="image/cvm_fcc_tetrahedron.png" alt="fcc regular tetrahedron cluster" style="max-width:340px;">
-        <figcaption><strong>Figure 1.</strong> Regular tetrahedron in the fcc (A1) lattice: all six edges are equivalent nearest-neighbour (I–n) bonds.</figcaption>
-      </figure>
+      <details class="cvm-ex">
+        <summary>Exercise 4: Verify the fcc pair entropy formula</summary>
+        <p class="cvm-ex-prompt">
+          In an fcc crystal, every atom has <strong>12 nearest neighbours</strong>, and each bond
+          is shared by 2 atoms. Find the number of bonds per site $m_p$, write down the fcc pair
+          entropy $S_N / N$, and check that it gives $S_1$ in the random limit.
+        </p>
+        <div class="ex-body">
+          <p>Each site has 12 bonds, shared by 2 sites, so $m_p = 12 / 2 = 6$.</p>
+          <div class="cvm-eq">$$\frac{S_N}{N} = 6 S_2 - (2 \times 6 - 1) S_1 = 6 S_2 - 11 S_1$$</div>
+          <p>So $\gamma_{\mathrm{pair}} = +1$ and $\gamma_{\mathrm{point}} = -11$.</p>
+          <p>Random limit ($S_2 = 2 S_1$): $6(2 S_1) - 11 S_1 = 12 S_1 - 11 S_1 = S_1$ &check;</p>
+        </div>
+      </details>
     </section>
 
-    <!-- 3. ORTHOGONAL BASIS -->
+    <!-- 4. QUASICHEMICAL MODEL -->
+    <section id="quasichemical" class="cvm-sec">
+      <div class="cvm-step-tag">Step 4</div>
+      <h2>Energy + Entropy = The Quasichemical Solution Model</h2>
+      <p>
+        To get the <strong>enthalpy of mixing</strong> $H_{mc}$, let $\omega$ be the energy change
+        associated with replacing one A–A and one B–B bond by two A–B bonds:
+      </p>
+      <ul>
+        <li>$\omega &lt; 0$: unlike A–B bonds are <strong>favoured</strong> (ordering tendency).</li>
+        <li>$\omega = 0$: atoms are indifferent (ideal random solution).</li>
+        <li>$\omega &gt; 0$: like A–A and B–B bonds are <strong>favoured</strong> (clustering tendency).</li>
+      </ul>
+      <p>
+        Counting the fraction of unlike bonds ($2\rho_{AB}$ per bond, with $m_p$ bonds per site)
+        gives $H_{mc} = 2 m_p \omega \rho_{AB}$. Combining this with our Step 3 entropy gives the
+        <strong>Quasichemical (pair CVM) Gibbs energy of mixing</strong>:
+      </p>
+      <div class="cvm-eq">
+        $$G_{mc} = 2 m_p \omega \rho_{AB} + RT\left[m_p\left(\rho_{AA}\ln\rho_{AA} + 2\rho_{AB}\ln\rho_{AB} + \rho_{BB}\ln\rho_{BB}\right) - (2m_p - 1)\left(x_A\ln x_A + x_B\ln x_B\right)\right]$$
+      </div>
+      <p>
+        Setting $\partial G_{mc}/\partial \rho_{AB} = 0$ at fixed $(T, x_B)$ gives the famous
+        <strong>quasichemical equilibrium law</strong> (resembling a chemical reaction
+        $\text{AA} + \text{BB} \rightleftharpoons 2\,\text{AB}$):
+      </p>
+      <div class="cvm-eq">
+        $$\frac{\rho_{AB}^2}{\rho_{AA}\,\rho_{BB}} = \exp\!\left(-\frac{2\omega}{RT}\right)$$
+      </div>
+
+      <div class="cvm-widget" id="qc-widget">
+        <h4>Interactive: Live Equilibrium in the bcc Pair Model ($m_p = 4$)</h4>
+        <p class="small muted" style="margin-top:0;">
+          Slide temperature $T$ and bond energy $\omega$ to watch the equilibrium bond fractions
+          adjust automatically—just like a real alloy!
+        </p>
+        <div class="cvm-sliders">
+          <div class="cvm-slider">
+            <label><span>Composition $x_B$</span><strong id="qc-lbl-xb">0.50</strong></label>
+            <input type="range" id="qc-xb" min="0.10" max="0.90" step="0.02" value="0.50">
+          </div>
+          <div class="cvm-slider">
+            <label><span>Temperature $T$ (K)</span><strong id="qc-lbl-t">1000</strong></label>
+            <input type="range" id="qc-t" min="300" max="2500" step="50" value="1000">
+          </div>
+        </div>
+        <div class="cvm-slider" style="margin-bottom:14px;">
+          <label><span>Bond energy $\omega$ (kJ/mol) &mdash; negative = ordering, positive = clustering</span><strong id="qc-lbl-w">-2.0</strong></label>
+          <input type="range" id="qc-w" min="-6" max="6" step="0.2" value="-2.0">
+        </div>
+        <div class="cvm-readout" id="qc-readout"></div>
+        <div class="cvm-bar-wrap">
+          <div>Bond population: <span id="qc-state-label" style="font-weight:600;color:var(--ink);"></span></div>
+          <div class="cvm-bar" id="qc-bar"></div>
+        </div>
+      </div>
+
+      <details class="cvm-ex">
+        <summary>Exercise 5: Derive the quasichemical equilibrium law</summary>
+        <p class="cvm-ex-prompt">
+          At fixed $x_A, x_B$, the reduction rules say $\rho_{AA} = x_A - \rho_{AB}$ and
+          $\rho_{BB} = x_B - \rho_{AB}$, so
+          $d\rho_{AA}/d\rho_{AB} = -1$ and $d\rho_{BB}/d\rho_{AB} = -1$.
+          Differentiate $G_{mc}$ with respect to $\rho_{AB}$ and set it to zero.
+        </p>
+        <div class="ex-body">
+          <p>Using $\frac{d}{dx}(x\ln x) = \ln x + 1$:</p>
+          <div class="cvm-eq">
+            $$\frac{\partial G_{mc}}{\partial \rho_{AB}} = 2 m_p \omega + m_p RT\left[-(\ln\rho_{AA}+1) + 2(\ln\rho_{AB}+1) - (\ln\rho_{BB}+1)\right] = 0$$
+          </div>
+          <p>The constants $-1 + 2 - 1 = 0$ cancel, and dividing by $m_p RT$ gives:</p>
+          <div class="cvm-eq">
+            $$\ln\frac{\rho_{AB}^2}{\rho_{AA}\rho_{BB}} = -\frac{2\omega}{RT}
+            \quad \Longrightarrow \quad
+            \frac{\rho_{AB}^2}{\rho_{AA}\rho_{BB}} = \exp\!\left(-\frac{2\omega}{RT}\right) \;\checkmark$$
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 5. ORTHOGONAL BASIS -->
     <section id="orthogonal" class="cvm-sec">
-      <h2>3. Configurational Variables in the Orthogonal Basis</h2>
+      <div class="cvm-step-tag">Step 5</div>
+      <h2>A Compact Notation: The Orthogonal Basis</h2>
       <p>
-        Because cluster probabilities satisfy normalization and reduction constraints, they are not
-        all independent. Define a binary <strong>occupation operator</strong> $p_i^A, p_i^B \in \{0,1\}$
-        ($p_i^A + p_i^B = 1$) and a site spin operator $\sigma_i \in \{-1, +1\}$ ($-1$ for $A$, $+1$
-        for $B$). In this standard <strong>orthogonal basis</strong>:
+        Tracking $\rho_{AA}, \rho_{AB}, \rho_{BB}$ with separate constraint equations works nicely
+        for pairs, but for triangles (4 probabilities) and tetrahedra (5 probabilities) it quickly
+        gets messy. To keep everything linear and compact, we assign each site $i$ a
+        <strong>spin variable</strong> $\sigma_i$:
       </p>
-      <div class="cvm-eq">
-        $$p_i^A = \frac{1 - \sigma_i}{2}, \qquad p_i^B = \frac{1 + \sigma_i}{2}$$
-      </div>
+      <div class="cvm-eq">$$\sigma_i = -1 \text{ if atom A occupies site } i, \qquad \sigma_i = +1 \text{ if atom B occupies site } i.$$</div>
       <p>
-        The independent <strong>correlation functions (CFs)</strong> are lattice averages of products
-        of site operators: $u_1 = \langle \sigma_i \rangle = x_B - x_A$,
-        $u_2 = \langle \sigma_i \sigma_j \rangle$, $u_3 = \langle \sigma_i \sigma_j \sigma_k \rangle$,
-        and $u_4 = \langle \sigma_i \sigma_j \sigma_k \sigma_l \rangle$.
-        Multiplying out products of $p_i^K$ yields linear relations—summarized by the
-        <strong>C-matrix</strong>—converting CFs back into cluster probabilities. For a disordered pair
-        and an equilateral triangle:
+        From $\sigma_i$, we can write two tiny indicator functions (<strong>occupation operators</strong>)
+        that equal $1$ when the species is present and $0$ otherwise:
       </p>
-      <div class="cvm-eq">
-        $$\begin{pmatrix}\rho_2^{AA}\\\rho_2^{AB}\\\rho_2^{BB}\end{pmatrix}
-        = \frac{1}{4}\begin{pmatrix}1 & -2 & 1\\ 1 & 0 & -1\\ 1 & 2 & 1\end{pmatrix}
-        \begin{pmatrix}1\\ u_1\\ u_2\end{pmatrix},
-        \qquad
-        \begin{pmatrix}\rho_3^{AAA}\\\rho_3^{AAB}\\\rho_3^{ABB}\\\rho_3^{BBB}\end{pmatrix}
-        = \frac{1}{8}\begin{pmatrix}1 & -3 & 3 & -1\\ 1 & -1 & -1 & 1\\ 1 & 1 & -1 & -1\\ 1 & 3 & 3 & 1\end{pmatrix}
-        \begin{pmatrix}1\\ u_1\\ u_2\\ u_3\end{pmatrix}$$
-      </div>
+      <div class="cvm-eq">$$p_i^A = \frac{1 - \sigma_i}{2}, \qquad p_i^B = \frac{1 + \sigma_i}{2}$$</div>
       <p>
-        For the fcc regular tetrahedron, the five symmetry-distinct probabilities
-        ($1 + 4 + 6 + 4 + 1 = 16$ total configurations) are:
+        Check it! Plug in $\sigma_i = -1$: $p_i^A = 1$, $p_i^B = 0$. Plug in $\sigma_i = +1$:
+        $p_i^A = 0$, $p_i^B = 1$. Now define the <strong>correlation functions</strong> as simple
+        lattice averages:
+      </p>
+      <div class="cvm-eq">$$u_1 = \langle \sigma_i \rangle = x_B - x_A, \qquad u_2 = \langle \sigma_i \sigma_j \rangle$$</div>
+      <p>
+        Let&rsquo;s compute $\rho_{AA}$ slowly by multiplying $p_i^A p_j^A$ and taking the average:
       </p>
       <div class="cvm-eq">
         $$\begin{aligned}
-        \rho_4^{AAAA} &= \tfrac{1}{16}(1 - 4u_1 + 6u_2 - 4u_3 + u_4), &
-        \rho_4^{AAAB}\;(\times 4) &= \tfrac{1}{16}(1 - 2u_1 + 2u_3 - u_4), \\
-        \rho_4^{AABB}\;(\times 6) &= \tfrac{1}{16}(1 - 2u_2 + u_4), &
-        \rho_4^{ABBB}\;(\times 4) &= \tfrac{1}{16}(1 + 2u_1 - 2u_3 - u_4), \\
-        \rho_4^{BBBB} &= \tfrac{1}{16}(1 + 4u_1 + 6u_2 + 4u_3 + u_4).
+        \rho_{AA} &= \langle p_i^A p_j^A \rangle = \left\langle \frac{1-\sigma_i}{2}\cdot\frac{1-\sigma_j}{2}\right\rangle \\
+                  &= \frac{1}{4}\left(1 - \langle\sigma_i\rangle - \langle\sigma_j\rangle + \langle\sigma_i\sigma_j\rangle\right) \\
+                  &= \frac{1}{4}\left(1 - 2u_1 + u_2\right).
         \end{aligned}$$
       </div>
       <p>
-        In the <strong>Quasichemical (pair) model</strong> with $m_p$ nearest-neighbour pairs per site
-        ($m_p = 4$ for bcc, $m_p = 6$ for fcc) and pair interaction $C_p$, the Gibbs energy of mixing is:
+        Doing the same for $\rho_{AB}$ and $\rho_{BB}$ lets us pack all three relations into a
+        single matrix equation—the <strong>C-matrix</strong>:
       </p>
       <div class="cvm-eq">
-        $$G_{mc} = m_p C_p (u_2 - 1) + RT\left[-(2m_p - 1)\sum_K \rho_1^K \ln \rho_1^K + m_p \sum_{K,L} \rho_2^{KL}\ln\rho_2^{KL}\right]$$
-      </div>
-    </section>
-
-    <!-- 4. DISORDERED A2 & ORDERED B2 -->
-    <section id="bcc-a2-b2" class="cvm-sec">
-      <h2>4. Disordered $\mathrm{BCC\_A2}$ and Ordered $\mathrm{BCC\_B2}$ (Orthogonal Basis)</h2>
-      <p>
-        The smallest compact cluster capturing both first-nearest-neighbour (I–n) and
-        second-nearest-neighbour (II–n) bonds in bcc is the <strong>irregular tetrahedron</strong>.
-        Crucially, the <em>exact same cluster</em> describes both disordered A2 and ordered B2
-        (CsCl-type) by partitioning its four sites into two sublattices:
-        $\alpha = \{p_1, p_4\}$ (cube corners) and $\beta = \{p_2, p_3\}$ (body centres).
-      </p>
-      <figure class="cvm-fig">
-        <img src="image/cvm_bcc_tetrahedron.png" alt="bcc irregular tetrahedron showing A2 and B2 sublattice numbering" style="max-width:680px;">
-        <figcaption><strong>Figure 2.</strong> Irregular tetrahedron in bcc. Left: disordered A2 numbering. Right: B2 sublattice and <em>expcvm10</em> numbering ($\alpha = \{p_1,p_4\}$, $\beta = \{p_2,p_3\}$; I–n pair $p_1$–$p_2$; II–n pairs $p_1$–$p_4$, $p_2$–$p_3$).</figcaption>
-      </figure>
-      <ul>
-        <li><strong>Disordered $\mathrm{BCC\_A2}$ (6 orthogonal CFs incl. empty):</strong>
-          $[1,\; u_1,\; u_2^{(1)},\; u_2^{(2)},\; u_3,\; u_4]^T$, with weights
-          $m_{\mathrm{tet}}\gamma = 6$, $m_{\mathrm{tri}}\gamma = -12$,
-          $m_{\mathrm{II}}\gamma = 3$, $m_{\mathrm{I}}\gamma = 4$, $m_{\mathrm{pt}}\gamma = -1$.</li>
-        <li><strong>Ordered $\mathrm{BCC\_B2}$ (9 orthogonal CFs incl. empty):</strong>
-          symmetry breaking splits points into $\alpha, \beta$; II–n pairs into $\alpha\alpha, \beta\beta$;
-          and triangles into $\alpha\beta\beta, \beta\alpha\alpha$. The bulk composition and
-          <strong>long-range order (LRO) parameter</strong> are
-          $\bar{u}_1 = (u_1^\alpha + u_1^\beta)/2 = x_B - x_A$ and
-          $\eta = (u_1^\alpha - u_1^\beta)/2 = x_B^\alpha - x_B^\beta$.</li>
-      </ul>
-      <div class="cvm-eq">
-        $$\frac{S_N^{\mathrm{B2}}}{N} = 6 S_4 - 6 S_3^\alpha - 6 S_3^\beta + \frac{3}{2} S_2^{(2,\alpha)} + \frac{3}{2} S_2^{(2,\beta)} + 4 S_2^{(1)} - \frac{1}{2} S_1^\alpha - \frac{1}{2} S_1^\beta$$
-      </div>
-      <p class="small muted">
-        When $\alpha$ and $\beta$ become identical ($\eta = 0$, equal II–n pairs and triangles),
-        $S_N^{\mathrm{B2}}/N$ reduces identically to disordered $\mathrm{BCC\_A2}$.
-      </p>
-    </section>
-
-    <!-- 5. CVCF BASIS -->
-    <section id="cvcf" class="cvm-sec">
-      <h2>5. The CVCF Basis (Cluster Variables as Correlation Functions)</h2>
-      <p>
-        While the orthogonal basis is convenient for a fixed binary alloy, spin correlation functions
-        are less intuitive than actual cluster probabilities—and when extending to multicomponent
-        alloys, orthogonal basis changes force lower-order CECs to be transformed.
-        <strong>Jindal &amp; Lele (2025)</strong> proposed the <strong>CVCF basis</strong>
-        (implemented in <em>expcvm10</em>), choosing an independent subset of cluster probabilities
-        directly as correlation functions.
-      </p>
-      <p>For binary disordered <strong>$\mathrm{BCC\_A2}$</strong> (T-model, 6 coordinates):</p>
-      <div class="cvm-eq">
-        $$v_{4AB} = p_1^A p_2^B p_3^B p_4^A, \quad
-        v_{3AB} = p_1^A p_2^B p_3^B - p_1^B p_2^A p_3^A, \quad
-        v_{2AB2} = p_1^A p_4^B, \quad
-        v_{2AB1} = p_1^A p_2^B, \quad
-        x_A = p_1^A, \quad
-        x_B = p_1^B$$
+        $$\begin{pmatrix}\rho_{AA}\\\rho_{AB}\\\rho_{BB}\end{pmatrix}
+        = \frac{1}{4}\begin{pmatrix}1 & -2 & 1\\ 1 & 0 & -1\\ 1 & 2 & 1\end{pmatrix}
+        \begin{pmatrix}1\\ u_1\\ u_2\end{pmatrix}$$
       </div>
       <p>
-        These relate to the orthogonal vector
-        $\mathbf{u}_{\mathrm{orth}} = [1,\; u_1,\; u_2^{(1)},\; u_2^{(2)},\; u_3,\; u_4]^T$
-        via $\mathbf{v} = \mathbf{M}_{A2}\mathbf{u}_{\mathrm{orth}}$ and
-        $\mathbf{u}_{\mathrm{orth}} = \mathbf{T}_{A2}\mathbf{v}$
-        ($\mathbf{T}_{A2} = \mathbf{M}_{A2}^{-1}$), giving the transformed C-matrix
-        $\mathbf{C}_{\mathrm{CVCF}} = \mathbf{C}_{\mathrm{orth}}\mathbf{T}_{A2}$:
+        Notice that <strong>all normalization and reduction constraints are now built in
+        automatically</strong>—for any choice of $u_1$ and $u_2$!
       </p>
-      <div class="cvm-eq">
-        $$\mathbf{M}_{A2} = \begin{pmatrix}
-        1/16 & 0 & -1/4 & 1/8 & 0 & 1/16\\
-        0 & 1/4 & 0 & 0 & -1/4 & 0\\
-        1/4 & 0 & 0 & -1/4 & 0 & 0\\
-        1/4 & 0 & -1/4 & 0 & 0 & 0\\
-        1/2 & -1/2 & 0 & 0 & 0 & 0\\
-        1/2 & 1/2 & 0 & 0 & 0 & 0
-        \end{pmatrix}, \qquad
-        \mathbf{T}_{A2} = \begin{pmatrix}
-        0 & 0 & 0 & 0 & 1 & 1\\
-        0 & 0 & 0 & 0 & -1 & 1\\
-        0 & 0 & 0 & -4 & 1 & 1\\
-        0 & 0 & -4 & 0 & 1 & 1\\
-        0 & -4 & 0 & 0 & -1 & 1\\
-        16 & 0 & 8 & -16 & 1 & 1
-        \end{pmatrix}$$
-      </div>
 
-      <div class="cvm-widget" id="cvcf-widget">
-        <h4>Interactive: Binary $\mathrm{BCC\_A2}$ Orthogonal &harr; CVCF Explorer</h4>
-        <div class="cvm-sliders">
-          <div class="cvm-slider">
-            <label><span>Composition $x_B$</span><strong id="lbl-xb">0.50</strong></label>
-            <input type="range" id="sl-xb" min="0.05" max="0.95" step="0.01" value="0.50">
+      <details class="cvm-ex">
+        <summary>Exercise 6: Derive $\rho_{AB}$ and $\rho_{BB}$ in the orthogonal basis</summary>
+        <p class="cvm-ex-prompt">
+          Following the exact same three-line derivation used for $\rho_{AA}$, derive
+          $\rho_{AB} = \langle p_i^A p_j^B \rangle$ and $\rho_{BB} = \langle p_i^B p_j^B \rangle$.
+          Then verify that $\rho_{AA} + 2\rho_{AB} + \rho_{BB} = 1$ for <em>any</em> $u_1, u_2$.
+        </p>
+        <div class="ex-body">
+          <div class="cvm-eq">
+            $$\rho_{AB} = \left\langle\frac{1-\sigma_i}{2}\cdot\frac{1+\sigma_j}{2}\right\rangle
+            = \frac{1}{4}\left(1 - \langle\sigma_i\rangle + \langle\sigma_j\rangle - \langle\sigma_i\sigma_j\rangle\right)
+            = \frac{1}{4}(1 - u_2)$$
           </div>
-          <div class="cvm-slider">
-            <label><span>I–n pair shift $\Delta u_2^{(1)}$ (from random)</span><strong id="lbl-du21">0.00</strong></label>
-            <input type="range" id="sl-du21" min="-0.30" max="0.30" step="0.01" value="0.00">
+          <div class="cvm-eq">
+            $$\rho_{BB} = \left\langle\frac{1+\sigma_i}{2}\cdot\frac{1+\sigma_j}{2}\right\rangle
+            = \frac{1}{4}\left(1 + \langle\sigma_i\rangle + \langle\sigma_j\rangle + \langle\sigma_i\sigma_j\rangle\right)
+            = \frac{1}{4}(1 + 2u_1 + u_2)$$
           </div>
+          <p>
+            Sum: $\frac{1}{4}[(1-2u_1+u_2) + 2(1-u_2) + (1+2u_1+u_2)] = \frac{4}{4} = 1$ &check;
+          </p>
         </div>
-        <div class="cvm-readout" id="cvcf-readout"></div>
-        <div class="cvm-warn ok" id="cvcf-status"></div>
-      </div>
-
-      <h3>Extension to Ordered $\mathrm{BCC\_B2}$ (Even/Odd Scheme)</h3>
-      <p>
-        For binary ordered <strong>$\mathrm{BCC\_B2}$</strong>, <em>expcvm10</em> splits the coordinates
-        into <strong>4 even SRO variables</strong> ($v_{4AB}, v_{3AB}, v_{2AB2}, v_{2AB1}$, which
-        directly inherit the parent $\mathrm{BCC\_A2}$ CECs), <strong>2 odd SRO variables</strong>
-        ($\Delta v_{3AB}, \Delta v_{2AB2}$, which carry <em>no CEC</em> and enter solely through
-        entropy), and <strong>4 sublattice site fractions</strong> ($x_{A1}, x_{B1}, x_{A2}, x_{B2}$).
-        Because the two sublattice normalizations replace $u_0 = 1$, $\mathbf{M}_{B2}$ is $10 \times 9$
-        (rank 9), and a block left-inverse $\mathbf{T}_{B2}$ ($9 \times 10$) satisfies
-        $\mathbf{T}_{B2}\mathbf{M}_{B2} = \mathbf{I}_9$.
-      </p>
-
-      <h3>Gibbs Energy &amp; Purely Entropic Hessian</h3>
-      <p>
-        With $\mathbf{u}_2 = [\mathbf{v},\; \mathbf{x}]^T$, both the reference energy
-        $G_0(\mathbf{x},T) = \sum_i x_i\,\mathrm{GHSER}_i(T)$ and enthalpy
-        $H(\mathbf{v}) = \sum_m e_m v_m$ are <strong>linear</strong> in $\mathbf{u}_2$.
-        Therefore the Hessian matrix in the CVCF basis is <em>purely entropic</em>:
-      </p>
-      <div class="cvm-eq">
-        $$G(\mathbf{u}_2, T) = G_0 + H - T S, \qquad
-        \frac{\partial^2 G}{\partial u_{2,m}\,\partial u_{2,n}} = RT \sum_c \frac{W_c}{\mathrm{CV}_c}
-        \left(\frac{\partial \mathrm{CV}_c}{\partial u_{2,m}}\right)
-        \left(\frac{\partial \mathrm{CV}_c}{\partial u_{2,n}}\right)$$
-      </div>
-      <p class="small muted">
-        Near the simplex boundary ($\mathrm{CV}_c &lt; 10^{-12}$), <em>expcvm10</em> smoothly continues
-        $\mathrm{CV}_c \ln \mathrm{CV}_c$ with a quadratic penalty so energy, gradient, and Hessian
-        stay mutually consistent during Newton–Raphson iterations.
-      </p>
+      </details>
     </section>
 
-    <!-- 6. INTERNAL EQUILIBRIA -->
-    <section id="equilibria" class="cvm-sec">
-      <h2>6. Solving Internal Equilibria</h2>
+    <!-- 6. ROADMAP / PART 2 PREVIEW -->
+    <section id="next" class="cvm-sec">
+      <div class="cvm-step-tag">Where do we go from here?</div>
+      <h2>Preview of Part 2</h2>
       <p>
-        At fixed $(T, x_B)$, internal equilibrium minimizes $G$ with respect to the independent
-        internal variables $\mathbf{z}$ ($\nabla G = \mathbf{0}$). Two main algorithms are used:
+        If you worked through Steps 1–5, you now understand the <strong>entire foundation</strong> of
+        the Cluster Variation Method! Real alloy calculations simply apply these exact same ideas
+        to slightly larger clusters:
       </p>
-      <div class="cvm-tbl-wrap">
-        <table class="cvm-tbl">
-          <thead>
-            <tr>
-              <th>Feature</th>
-              <th>NR (Orthogonal)</th>
-              <th>NR (CVCF)</th>
-              <th>Natural Iteration (NI)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="left">Ensemble</td>
-              <td>Canonical $(T, x_B)$</td>
-              <td>Canonical $(T, x_B)$</td>
-              <td>Grand canonical $(T, \mu)$</td>
-            </tr>
-            <tr>
-              <td class="left">Free variables (bcc A2 / B2)</td>
-              <td>4 SRO / 1 LRO + 6 SRO</td>
-              <td>4 SRO / 1 LRO + 6 SRO</td>
-              <td>All cluster probabilities</td>
-            </tr>
-            <tr>
-              <td class="left">Convergence</td>
-              <td>Quadratic</td>
-              <td>Quadratic</td>
-              <td>Linear (monotonic)</td>
-            </tr>
-            <tr>
-              <td class="left">Hessian required?</td>
-              <td>Yes</td>
-              <td>Yes (purely entropic)</td>
-              <td>No</td>
-            </tr>
-            <tr>
-              <td class="left">Parameter inheritance</td>
-              <td>Needs basis transform</td>
-              <td>Direct (basis-independent)</td>
-              <td>Fixed cluster energy</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="cvm-fig">
+        <img src="image/cvm_bcc_tetrahedron.png" alt="bcc irregular tetrahedron showing A2 and B2 sublattice numbering" style="max-width:650px;">
+        <figcaption>The four-site irregular tetrahedron in bcc used for both disordered A2 (left) and ordered B2 (right).</figcaption>
       </div>
-      <p>
-        In <strong>Newton–Raphson (NR)</strong>, each step solves
-        $\mathbf{H}\,\delta\mathbf{z} = -\nabla G$ with a backtracking line search to keep all
-        cluster probabilities positive. In Kikuchi&rsquo;s <strong>Natural Iteration (NI)</strong>
-        method, the basic-cluster probability is updated directly from an exponential superposition
-        formula and fed back to the subclusters via reduction sums—slower near convergence, but
-        requiring no Hessian inversion.
-      </p>
-    </section>
+      <div class="cvm-roadmap">
+        <div class="cvm-card">
+          <strong>Tetrahedral CVM (fcc &amp; bcc)</strong>
+          <p>Extends Step 3 from pairs to 4-site tetrahedra using Barker&rsquo;s recursion to capture the exact topology of real phase diagrams like Cu–Au.</p>
+        </div>
+        <div class="cvm-card">
+          <strong>Ordered Phases (BCC_B2)</strong>
+          <p>Splits the bcc tetrahedron into two sublattices ($\alpha, \beta$) to describe long-range ordering alongside short-range order.</p>
+        </div>
+        <div class="cvm-card">
+          <strong>The CVCF Basis</strong>
+          <p>Replaces spin correlation functions with physical cluster probabilities (Jindal &amp; Lele, 2025), enabling direct inheritance into multicomponent alloys.</p>
+        </div>
+        <div class="cvm-card">
+          <strong>Numerical Solvers</strong>
+          <p>Solves the equilibrium equations with Newton–Raphson (quadratic convergence) or Kikuchi&rsquo;s Natural Iteration method.</p>
+        </div>
+      </div>
 
-    <!-- 7. REFERENCES -->
-    <section id="refs" class="cvm-sec">
-      <h2>7. Key References</h2>
+      <h3 style="margin-top:28px;">Further Reading</h3>
       <ul class="small">
-        <li>Jindal, V., &amp; Lele, S. (2025). Multicomponent cluster variation method: Application to high entropy alloys. <em>CALPHAD</em>, 89, 102825. <a href="https://doi.org/10.1016/j.calphad.2025.102825" rel="noopener">doi:10.1016/j.calphad.2025.102825</a></li>
-        <li>de Fontaine, D. (1994). Cluster approach to order–disorder transformations in alloys. <em>Solid State Physics</em>, 47, 33–176.</li>
-        <li>Inden, G., &amp; Pitsch, W. (1991). Atomic ordering. In <em>Materials Science and Technology</em>, Vol. 5, VCH, 497–552.</li>
         <li>Kikuchi, R. (1951). A theory of cooperative phenomena. <em>Physical Review</em>, 81(6), 988–1003.</li>
-        <li>Kikuchi, R. (1974). Superposition approximation and natural iteration calculation in cluster-variation method. <em>J. Chem. Phys.</em>, 60(3), 1071–1080.</li>
-        <li>Sanchez, J. M., Ducastelle, F., &amp; Gratias, D. (1984). Generalized cluster description of multicomponent systems. <em>Physica A</em>, 128(1–2), 334–350.</li>
-        <li>Sanchez, J. M., &amp; de Fontaine, D. (1978). The fcc Ising model in the cluster variation approximation. <em>Phys. Rev. B</em>, 17(7), 2926–2936.</li>
-        <li>Sarma, B. N., &amp; Lele, S. (2005). Transformations among CE–CVM model parameters for multicomponent systems. <em>Bull. Mater. Sci.</em>, 28(3), 293–298.</li>
+        <li>de Fontaine, D. (1994). Cluster approach to order–disorder transformations in alloys. <em>Solid State Physics</em>, 47, 33–176.</li>
+        <li>Jindal, V., &amp; Lele, S. (2025). Multicomponent cluster variation method: Application to high entropy alloys. <em>CALPHAD</em>, 89, 102825. <a href="https://doi.org/10.1016/j.calphad.2025.102825" rel="noopener">doi:10.1016/j.calphad.2025.102825</a></li>
       </ul>
-      <p class="small muted" style="margin-top:16px;">
-        <strong>Coming next:</strong> downloadable PDF edition, companion Python notebooks, and multicomponent ($K \ge 3$) CVM modules.
+      <p class="small muted" style="margin-top:14px;">
+        <strong>Coming soon:</strong> Part 2 (tetrahedron approximation, ordered BCC_B2, and the CVCF basis) and companion Python notebooks.
       </p>
     </section>
   </article>
@@ -458,152 +544,103 @@
 
 <script>
 (function () {
-  // ---- Widget 1: Barker's Recursion Walkthrough ----
-  const KB_MODELS = {
-    bcc_a2: {
-      name: 'bcc (A2) Irregular Tetrahedron',
-      rows: [
-        { type: 'Tetrahedron (5)', m: 6, r: 4, n: [1,4,2,4,4], g: 1 },
-        { type: 'Triangle (4)',    m: 12, r: 3, n: [0,1,1,2,3], g: -1 },
-        { type: 'II–n pair (3)',   m: 3, r: 2, n: [0,0,1,0,2], g: 1 },
-        { type: 'I–n pair (2)',    m: 4, r: 2, n: [0,0,0,1,2], g: 1 },
-        { type: 'Point (1)',       m: 1, r: 1, n: [0,0,0,0,1], g: -1 }
-      ],
-      steps: [
-        'γ5 = 1   (maximal cluster normalized)',
-        'Triangle:  12 = 12·γ4 + 6·4·(1)              ⇒ γ4 = −1',
-        'II–n pair:  3 =  3·γ3 + 12·1·(−1) + 6·2·(1)  ⇒ γ3 = +1',
-        'I–n pair:   4 =  4·γ2 + 12·2·(−1) + 6·4·(1)  ⇒ γ2 = +1',
-        'Point:      1 =  1·γ1 + 4·2 + 3·2 − 12·3 + 6·4 ⇒ γ1 = −1',
-        'Random-limit check: 6(4) − 12(3) + 3(2) + 4(2) − 1(1) = 1 · S₁ ✓'
-      ]
-    },
-    fcc_a1: {
-      name: 'fcc (A1) Regular Tetrahedron',
-      rows: [
-        { type: 'Tetrahedron (4)', m: 2, r: 4, n: [1,4,6,4], g: 1 },
-        { type: 'Triangle (3)',    m: 8, r: 3, n: [0,1,3,3], g: 0 },
-        { type: 'I–n pair (2)',    m: 6, r: 2, n: [0,0,1,2], g: -1 },
-        { type: 'Point (1)',       m: 1, r: 1, n: [0,0,0,1], g: 5 }
-      ],
-      steps: [
-        'γ4 = 1   (maximal cluster normalized)',
-        'Triangle:  8 = 8·γ3 + 2·4·(1)               ⇒ γ3 = 0',
-        'I–n pair:  6 = 6·γ2 + 8·3·(0) + 2·6·(1)     ⇒ γ2 = −1',
-        'Point:     1 = 1·γ1 + 6·2·(−1) + 2·4·(1)    ⇒ γ1 = +5',
-        'Random-limit check: 2(4) + 0(3) − 6(2) + 5(1) = 1 · S₁ ✓'
-      ]
-    },
-    bcc_pair: {
-      name: 'bcc (A2) Pair Approximation',
-      rows: [
-        { type: 'I–n pair (2)', m: 4, r: 2, n: [1,2], g: 1 },
-        { type: 'Point (1)',    m: 1, r: 1, n: [0,1], g: -7 }
-      ],
-      steps: [
-        'γ2 = 1   (maximal cluster normalized)',
-        'Point: 1 = 1·γ1 + 4·2·(1) ⇒ γ1 = −7',
-        'Random-limit check: 4(2) − 7(1) = 1 · S₁ ✓'
-      ]
-    },
-    tri_2d: {
-      name: '2D Triangular Lattice (CP-Net)',
-      rows: [
-        { type: 'Triangle (3)', m: 2, r: 3, n: [1,3,3], g: 1 },
-        { type: 'Pair (2)',     m: 3, r: 2, n: [0,1,2], g: -1 },
-        { type: 'Point (1)',    m: 1, r: 1, n: [0,0,1], g: 1 }
-      ],
-      steps: [
-        'γ3 = 1   (maximal cluster normalized)',
-        'Pair:  3 = 3·γ2 + 2·3·(1)            ⇒ γ2 = −1',
-        'Point: 1 = 1·γ1 + 3·2·(−1) + 2·3·(1) ⇒ γ1 = +1',
-        'Random-limit check: 2(3) − 3(2) + 1(1) = 1 · S₁ ✓'
-      ]
-    }
+  // ---- Widget 1: Simple Pair Overlap Check ----
+  const KB_DATA = {
+    chain: [
+      'Lattice: 1D chain (each atom has z = 2 neighbours)',
+      'Bonds per site:   m_p = z / 2 = 2 / 2 = 1',
+      'Formula:          S_N / N = 1·S₂ − (2·1 − 1)·S₁ = S₂ − S₁',
+      'Random check:     1·(2 S₁) − 1·S₁ = S₁  ✓  (exact in 1D!)'
+    ],
+    bcc_pair: [
+      'Lattice: bcc (each atom has z = 8 nearest neighbours)',
+      'Bonds per site:   m_p = z / 2 = 8 / 2 = 4',
+      'Formula:          S_N / N = 4·S₂ − (2·4 − 1)·S₁ = 4·S₂ − 7·S₁',
+      'Random check:     4·(2 S₁) − 7·S₁ = S₁  ✓'
+    ],
+    fcc_pair: [
+      'Lattice: fcc (each atom has z = 12 nearest neighbours)',
+      'Bonds per site:   m_p = z / 2 = 12 / 2 = 6',
+      'Formula:          S_N / N = 6·S₂ − (2·6 − 1)·S₁ = 6·S₂ − 11·S₁',
+      'Random check:     6·(2 S₁) − 11·S₁ = S₁  ✓'
+    ]
   };
-
-  function renderKB(key) {
-    const mod = KB_MODELS[key];
-    const k = mod.rows.length;
-    let html = '<thead><tr><th>Cluster</th><th>m<sub>i</sub></th>';
-    for (let j = 0; j < k; j++) html += `<th>n<sub>i</sub><sup>${k - j}</sup></th>`;
-    html += '<th>&gamma;<sub>i</sub></th><th>m<sub>i</sub>&gamma;<sub>i</sub></th></tr></thead><tbody>';
-    for (const r of mod.rows) {
-      html += `<tr><td class="left">${r.type}</td><td>${r.m}</td>`;
-      for (const c of r.n) html += `<td>${c}</td>`;
-      html += `<td><strong>${r.g >= 0 ? r.g : '&minus;' + (-r.g)}</strong></td><td>${r.m * r.g >= 0 ? r.m * r.g : '&minus;' + (-r.m * r.g)}</td></tr>`;
-    }
-    html += '</tbody>';
-    document.getElementById('kb-table').innerHTML = html;
-    document.getElementById('kb-log').innerHTML = mod.steps.map(s => `<div>${s}</div>`).join('');
+  function showKB(k) {
+    document.getElementById('kb-log').innerHTML = KB_DATA[k].map(s => `<div>${s}</div>`).join('');
   }
-
   document.querySelectorAll('#kb-widget .cvm-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('#kb-widget .cvm-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      renderKB(btn.dataset.kb);
+      showKB(btn.dataset.kb);
     });
   });
-  renderKB('bcc_a2');
+  showKB('chain');
 
-  // ---- Widget 2: Binary BCC_A2 Orthogonal <-> CVCF Explorer ----
-  const slXb = document.getElementById('sl-xb');
-  const slDu = document.getElementById('sl-du21');
-  function updateCVCF() {
+  // ---- Widget 2: Live Quasichemical Solver (exact quadratic) ----
+  const R = 8.31446; // J / (mol K)
+  const mp = 4;      // bcc pair approximation
+  const slXb = document.getElementById('qc-xb');
+  const slT  = document.getElementById('qc-t');
+  const slW  = document.getElementById('qc-w');
+
+  function solveQC() {
     const xB = parseFloat(slXb.value);
     const xA = 1 - xB;
-    const u1 = xB - xA;
-    const du21 = parseFloat(slDu.value);
-    const u21 = u1 * u1 + du21;
-    // Keep II-n, tri, tet at superposition-like baseline scaled from u1
-    const u22 = u1 * u1;
-    const u3  = u1 * u1 * u1;
-    const u4  = u1 * u1 * u1 * u1;
+    const T  = parseFloat(slT.value);
+    const wKJ = parseFloat(slW.value);
+    const wJ  = wKJ * 1000;
 
-    // v = M_A2 * [1, u1, u21, u22, u3, u4]
-    const v4AB  = 1/16 - 0.25*u21 + 0.125*u22 + (1/16)*u4;
-    const v3AB  = 0.25*u1 - 0.25*u3;
-    const v2AB2 = 0.25 - 0.25*u22;
-    const v2AB1 = 0.25 - 0.25*u21;
+    // Solve pAB^2 / ((xA - pAB)(xB - pAB)) = K = exp(-2*w / (R*T))
+    const K = Math.exp(-2 * wJ / (R * T));
+    let pAB;
+    if (Math.abs(K - 1) < 1e-9) {
+      pAB = xA * xB;
+    } else {
+      // (1 - K) p^2 + K p - K xA xB = 0  -> stable root in (0, min(xA, xB))
+      const disc = Math.sqrt(K * K + 4 * K * (1 - K) * xA * xB);
+      pAB = (2 * K * xA * xB) / (K + disc);
+    }
+    const pAA = xA - pAB;
+    const pBB = xB - pAB;
+    const pAB_rand = xA * xB;
 
-    // Check I-n pair probabilities
-    const pAA = 0.25 * (1 - 2*u1 + u21);
-    const pAB = v2AB1;
-    const pBB = 0.25 * (1 + 2*u1 + u21);
+    const s1 = -(xA * Math.log(xA) + xB * Math.log(xB)); // S1 / R
+    const s2 = -(pAA * Math.log(Math.max(pAA,1e-15)) + 2*pAB * Math.log(Math.max(pAB,1e-15)) + pBB * Math.log(Math.max(pBB,1e-15)));
+    const sCVM = mp * s2 - (2 * mp - 1) * s1; // S_mc / R
+    const Hmc = 2 * mp * wKJ * pAB;           // kJ/mol
+    const Hrand = 2 * mp * wKJ * pAB_rand;    // kJ/mol
 
-    // Check tetrahedron AAAA, AABB, BBBB as quick physicality indicator
-    const minP = Math.min(pAA, pAB, pBB, v4AB);
-    const valid = minP >= 0;
+    document.getElementById('qc-lbl-xb').textContent = xB.toFixed(2);
+    document.getElementById('qc-lbl-t').textContent = T.toFixed(0);
+    document.getElementById('qc-lbl-w').textContent = (wKJ >= 0 ? '+' : '') + wKJ.toFixed(1);
 
-    document.getElementById('lbl-xb').textContent = xB.toFixed(2);
-    document.getElementById('lbl-du21').textContent = (du21 >= 0 ? '+' : '') + du21.toFixed(2);
-
-    const sroLabel = du21 < -0.005 ? 'Ordering tendency (more A–B bonds)'
-                   : du21 >  0.005 ? 'Clustering tendency (fewer A–B bonds)'
-                   : 'Random solid solution';
-
-    document.getElementById('cvcf-readout').innerHTML = [
-      ['v₄AB (tetr.)', v4AB.toFixed(4)],
-      ['v₃AB (tri.)', v3AB.toFixed(4)],
-      ['v₂AB2 (II–n)', v2AB2.toFixed(4)],
-      ['v₂AB1 = ρ₁₂ᴬᴮ (I–n)', v2AB1.toFixed(4)],
-      ['u₂⁽¹⁾ (I–n orth.)', u21.toFixed(4)],
-      ['State', sroLabel]
+    document.getElementById('qc-readout').innerHTML = [
+      ['ρ_AB (random)', `${pAB.toFixed(3)} (${pAB_rand.toFixed(3)})`],
+      ['ρ_AA / ρ_BB', `${pAA.toFixed(3)} / ${pBB.toFixed(3)}`],
+      ['S_mc / R (ideal)', `${sCVM.toFixed(3)} (${s1.toFixed(3)})`],
+      ['H_mc (kJ/mol)', `${Hmc.toFixed(2)}`],
+      ['H_rand (kJ/mol)', `${Hrand.toFixed(2)}`],
+      ['Warren–Cowley α₁', `${(1 - pAB / pAB_rand).toFixed(3)}`]
     ].map(([k, v]) => `<div class="cvm-stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
 
-    const st = document.getElementById('cvcf-status');
-    if (valid) {
-      st.className = 'cvm-warn ok';
-      st.textContent = `Physical pair probabilities: ρ_AA = ${pAA.toFixed(4)}, ρ_AB = ${pAB.toFixed(4)}, ρ_BB = ${pBB.toFixed(4)} (sum = ${(pAA+2*pAB+pBB).toFixed(2)}).`;
-    } else {
-      st.className = 'cvm-warn bad';
-      st.textContent = `Out of simplex: at least one probability is negative (ρ_AA = ${pAA.toFixed(4)}, ρ_AB = ${pAB.toFixed(4)}, ρ_BB = ${pBB.toFixed(4)}, v₄AB = ${v4AB.toFixed(4)}). Reduce |Δu₂⁽¹⁾|.`;
-    }
+    const alpha1 = 1 - pAB / pAB_rand;
+    const label = alpha1 < -0.02 ? 'Short-range ordering (extra A–B bonds)'
+                : alpha1 >  0.02 ? 'Clustering tendency (extra A–A & B–B bonds)'
+                : 'Nearly random distribution';
+    document.getElementById('qc-state-label').textContent = label;
+
+    const wAA = (pAA * 100).toFixed(1);
+    const wAB = (2 * pAB * 100).toFixed(1);
+    const wBB = (pBB * 100).toFixed(1);
+    document.getElementById('qc-bar').innerHTML =
+      `<div style="width:${wAA}%;background:#2563eb;" title="AA">${pAA > 0.08 ? 'AA ' + wAA + '%' : ''}</div>` +
+      `<div style="width:${wAB}%;background:#0f766e;" title="AB+BA">${2*pAB > 0.12 ? 'AB ' + wAB + '%' : ''}</div>` +
+      `<div style="width:${wBB}%;background:#ea580c;" title="BB">${pBB > 0.08 ? 'BB ' + wBB + '%' : ''}</div>`;
   }
-  slXb.addEventListener('input', updateCVCF);
-  slDu.addEventListener('input', updateCVCF);
-  updateCVCF();
+
+  [slXb, slT, slW].forEach(el => el.addEventListener('input', solveQC));
+  solveQC();
 })();
 </script>
 </body>
