@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- BEGIN head -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn the Cluster Variation Method (CVM) | Materials Modeling Lab, IIT (BHU)</title>
+<meta name="description" content="A concise, interactive beginner tutorial on the Cluster Variation Method (CVM) for binary alloys covering K-B coefficients, orthogonal basis, ordered BCC_B2, the CVCF basis, and internal equilibria.">
+<link rel="canonical" href="https://vijindal.github.io/MML_Group/learn_cvm.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Materials Modeling Lab, IIT (BHU)">
+<meta property="og:title" content="Learn the Cluster Variation Method (CVM) | Materials Modeling Lab, IIT (BHU)">
+<meta property="og:description" content="A concise, interactive beginner tutorial on the Cluster Variation Method (CVM) for binary alloys: K-B coefficients, orthogonal basis, ordered BCC_B2, and the CVCF basis.">
+<meta property="og:url" content="https://vijindal.github.io/MML_Group/learn_cvm.html">
+<meta property="og:image" content="https://vijindal.github.io/MML_Group/image/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- END head -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+  .cvm-doc { max-width: 780px; margin: 0 auto; padding: 48px 0 64px; }
+  .cvm-toc { background: #f8fafc; border: 1px solid var(--rule); border-radius: 6px; padding: 18px 22px; margin: 24px 0 36px; }
+  .cvm-toc .label { margin-bottom: 10px; }
+  .cvm-toc ol { margin: 0; padding-left: 1.25em; columns: 2; gap: 28px; font-size: 14px; }
+  @media (max-width: 640px) { .cvm-toc ol { columns: 1; } }
+  .cvm-sec { border-top: 1px solid var(--rule); padding-top: 32px; margin-top: 32px; }
+  .cvm-sec:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+  .cvm-note { border-left: 3px solid var(--accent); background: var(--accent-bg); padding: 12px 16px; border-radius: 0 4px 4px 0; font-size: 14.5px; margin: 18px 0; }
+  .cvm-eq { overflow-x: auto; padding: 6px 0; margin: 14px 0; }
+  .cvm-fig { margin: 22px 0; text-align: center; }
+  .cvm-fig img { margin: 0 auto; border: 1px solid var(--rule-soft); border-radius: 4px; background: #fff; }
+  .cvm-fig figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+  .cvm-tbl-wrap { overflow-x: auto; margin: 16px 0 22px; }
+  table.cvm-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.cvm-tbl th, table.cvm-tbl td { border: 1px solid var(--rule); padding: 7px 10px; text-align: center; }
+  table.cvm-tbl th { background: #f3f6fa; font-weight: 600; color: var(--ink); }
+  table.cvm-tbl td.left { text-align: left; }
+  /* Interactive widgets */
+  .cvm-widget { border: 1px solid var(--rule); border-radius: 6px; padding: 18px 20px; background: #fcfdff; margin: 22px 0; }
+  .cvm-widget h4 { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+  .cvm-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .cvm-btn { font-family: var(--sans); font-size: 13px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 4px; background: #fff; color: var(--text); cursor: pointer; }
+  .cvm-btn:hover { border-color: var(--accent); }
+  .cvm-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .cvm-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; margin-bottom: 14px; }
+  @media (max-width: 600px) { .cvm-sliders { grid-template-columns: 1fr; } }
+  .cvm-slider label { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--text-2); margin-bottom: 4px; }
+  .cvm-slider input[type=range] { width: 100%; accent-color: var(--accent); }
+  .cvm-readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 13.5px; }
+  @media (max-width: 600px) { .cvm-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cvm-stat { background: #fff; border: 1px solid var(--rule-soft); border-radius: 4px; padding: 8px 10px; }
+  .cvm-stat .k { color: var(--muted); font-size: 12px; }
+  .cvm-stat .v { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .cvm-warn { margin-top: 10px; font-size: 13px; padding: 8px 12px; border-radius: 4px; }
+  .cvm-warn.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+  .cvm-warn.bad { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+  .cvm-step-log { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: #fff; border: 1px solid var(--rule-soft); border-radius: 4px; padding: 10px 12px; line-height: 1.7; }
+  .cvm-badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 12px; background: var(--accent-bg); color: var(--accent); font-weight: 500; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<!-- BEGIN header -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Materials Modeling Lab <span>IIT (BHU) Varanasi</span></a>
+    <nav class="site-nav" aria-label="Main">
+    <a href="Research.html">Research</a>
+    <a href="Software.html">Software &amp; Data</a>
+    <a href="Publications.html">Publications</a>
+    <a href="People.html">People</a>
+    <a href="Teaching.html" aria-current="page">Teaching</a>
+    <a href="Openings.html">Join</a>
+    </nav>
+  </div>
+</header>
+<!-- END header -->
+
+<main class="wrap">
+  <article class="cvm-doc">
+    <a class="back" href="gibbs_cvm.html">&larr; Gibbs energy &amp; CVM research</a>
+    <div style="margin-top:14px;"><span class="cvm-badge">Interactive Guide &middot; Binary Alloys</span></div>
+    <h1>Learning the Cluster Variation Method (CVM)</h1>
+    <p class="lead">
+      A concise, step-by-step introduction to the Cluster Variation Method for binary ($A$–$B$)
+      alloys—from basic entropy counting and Barker&rsquo;s recursion to ordered $\mathrm{BCC\_B2}$
+      and the CVCF basis.
+    </p>
+
+    <div class="cvm-note">
+      <strong>Scope:</strong> This page is a trimmed, web-friendly edition focusing on <strong>binary alloys</strong>
+      in both the classical <strong>orthogonal basis</strong> and the <strong>CVCF basis</strong>
+      (implemented in <em>expcvm10</em>). Multicomponent extensions ($K \ge 3$) and companion Python
+      notebooks will be added in a future update.
+    </div>
+
+    <nav class="cvm-toc" aria-label="Tutorial contents">
+      <div class="label">On this page</div>
+      <ol>
+        <li><a href="#why-cvm">Why CVM?</a></li>
+        <li><a href="#kb">Entropy &amp; K–B Coefficients</a></li>
+        <li><a href="#orthogonal">Orthogonal Basis &amp; C-Matrix</a></li>
+        <li><a href="#bcc-a2-b2">Disordered A2 &amp; Ordered B2</a></li>
+        <li><a href="#cvcf">The CVCF Basis</a></li>
+        <li><a href="#equilibria">Internal Equilibria</a></li>
+        <li><a href="#refs">Key References</a></li>
+      </ol>
+    </nav>
+
+    <!-- 1. WHY CVM -->
+    <section id="why-cvm" class="cvm-sec">
+      <h2>1. Why Do We Need the Cluster Variation Method?</h2>
+      <p>
+        When $A$ and $B$ atoms share a crystal lattice, the configurational entropy $S_{mc}$ and
+        enthalpy $H_{mc}$ depend on how atoms arrange themselves around one another. Even in a
+        &ldquo;disordered&rdquo; alloy, atoms rarely sit completely at random: unlike atoms may attract
+        (producing <em>short-range order</em>, SRO, and eventually ordered superlattices at lower
+        temperature), or like atoms may cluster (producing phase separation).
+      </p>
+      <p>
+        The <strong>Cluster Variation Method (CVM)</strong>, introduced by Kikuchi (1951), provides a
+        systematic hierarchy of variational approximations:
+      </p>
+      <ul>
+        <li><strong>Point (Bragg–Williams) approximation:</strong> ignores all atomic correlations; treats every bond as a random product of compositions.</li>
+        <li><strong>Pair (Guggenheim–Bethe / quasichemical) approximation:</strong> captures nearest-neighbour correlations, but struggles with the geometry of close-packed lattices such as fcc.</li>
+        <li><strong>Tetrahedral approximation:</strong> uses a compact four-site basic cluster (regular tetrahedron for fcc; irregular tetrahedron for bcc) and accurately reproduces order–disorder phase-diagram topologies such as Cu–Au.</li>
+      </ul>
+    </section>
+
+    <!-- 2. ENTROPY & K-B COEFFICIENTS -->
+    <section id="kb" class="cvm-sec">
+      <h2>2. Entropy Functional &amp; Kikuchi–Barker (K–B) Coefficients</h2>
+      <p>
+        CVM approximates the exact $N$-site entropy by truncating correlations beyond a chosen
+        <strong>basic (maximal) cluster</strong> $\alpha$ and grouping symmetry-equivalent subclusters
+        into orbits. Per mole of lattice sites:
+      </p>
+      <div class="cvm-eq">
+        $$S_{mc} = -R \sum_{j=1}^{\alpha} m_j \gamma_j \sum_{\sigma_j} \rho_j(\sigma_j) \ln \rho_j(\sigma_j)$$
+      </div>
+      <p>
+        Here $m_j$ is the multiplicity of cluster type $j$ per lattice site, $\rho_j(\sigma_j)$ is the
+        probability of observing configuration $\sigma_j$ on cluster $j$, and the integers $\gamma_j$
+        are the <strong>Kikuchi–Barker (K–B) overlap correction coefficients</strong>.
+        Setting $\gamma_\alpha = 1$ for the maximal cluster, every lower-order coefficient follows from
+        <strong>Barker&rsquo;s recursion equation</strong>:
+      </p>
+      <div class="cvm-eq">
+        $$m_i = \sum_{j=0}^{\alpha-i} m_{\alpha-j}\, n_{\alpha-j}^{i}\, \gamma_{\alpha-j}, \qquad i = 1, 2, \ldots, \alpha$$
+      </div>
+      <p>
+        where $n_j^v$ is the number of subclusters of type $v$ contained inside one cluster of type $j$.
+        A quick sanity check is always the <strong>uncorrelated (random) limit</strong>, where
+        $S_j = r_j S_1$ ($r_j$ = number of sites in cluster $j$), so the weighted sum must collapse
+        exactly to $S_N/N = S_1$.
+      </p>
+
+      <div class="cvm-widget" id="kb-widget">
+        <h4>Interactive: Barker&rsquo;s Recursion Walkthrough</h4>
+        <div class="cvm-controls">
+          <button type="button" class="cvm-btn active" data-kb="bcc_a2">bcc (A2) Tetrahedron</button>
+          <button type="button" class="cvm-btn" data-kb="fcc_a1">fcc (A1) Tetrahedron</button>
+          <button type="button" class="cvm-btn" data-kb="bcc_pair">bcc (A2) Pair</button>
+          <button type="button" class="cvm-btn" data-kb="tri_2d">2D Triangle (CP-Net)</button>
+        </div>
+        <div class="cvm-tbl-wrap" style="margin:8px 0 12px;">
+          <table class="cvm-tbl" id="kb-table"></table>
+        </div>
+        <div class="cvm-step-log" id="kb-log"></div>
+      </div>
+
+      <figure class="cvm-fig">
+        <img src="image/cvm_fcc_tetrahedron.png" alt="fcc regular tetrahedron cluster" style="max-width:340px;">
+        <figcaption><strong>Figure 1.</strong> Regular tetrahedron in the fcc (A1) lattice: all six edges are equivalent nearest-neighbour (I–n) bonds.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 3. ORTHOGONAL BASIS -->
+    <section id="orthogonal" class="cvm-sec">
+      <h2>3. Configurational Variables in the Orthogonal Basis</h2>
+      <p>
+        Because cluster probabilities satisfy normalization and reduction constraints, they are not
+        all independent. Define a binary <strong>occupation operator</strong> $p_i^A, p_i^B \in \{0,1\}$
+        ($p_i^A + p_i^B = 1$) and a site spin operator $\sigma_i \in \{-1, +1\}$ ($-1$ for $A$, $+1$
+        for $B$). In this standard <strong>orthogonal basis</strong>:
+      </p>
+      <div class="cvm-eq">
+        $$p_i^A = \frac{1 - \sigma_i}{2}, \qquad p_i^B = \frac{1 + \sigma_i}{2}$$
+      </div>
+      <p>
+        The independent <strong>correlation functions (CFs)</strong> are lattice averages of products
+        of site operators: $u_1 = \langle \sigma_i \rangle = x_B - x_A$,
+        $u_2 = \langle \sigma_i \sigma_j \rangle$, $u_3 = \langle \sigma_i \sigma_j \sigma_k \rangle$,
+        and $u_4 = \langle \sigma_i \sigma_j \sigma_k \sigma_l \rangle$.
+        Multiplying out products of $p_i^K$ yields linear relations—summarized by the
+        <strong>C-matrix</strong>—converting CFs back into cluster probabilities. For a disordered pair
+        and an equilateral triangle:
+      </p>
+      <div class="cvm-eq">
+        $$\begin{pmatrix}\rho_2^{AA}\\\rho_2^{AB}\\\rho_2^{BB}\end{pmatrix}
+        = \frac{1}{4}\begin{pmatrix}1 & -2 & 1\\ 1 & 0 & -1\\ 1 & 2 & 1\end{pmatrix}
+        \begin{pmatrix}1\\ u_1\\ u_2\end{pmatrix},
+        \qquad
+        \begin{pmatrix}\rho_3^{AAA}\\\rho_3^{AAB}\\\rho_3^{ABB}\\\rho_3^{BBB}\end{pmatrix}
+        = \frac{1}{8}\begin{pmatrix}1 & -3 & 3 & -1\\ 1 & -1 & -1 & 1\\ 1 & 1 & -1 & -1\\ 1 & 3 & 3 & 1\end{pmatrix}
+        \begin{pmatrix}1\\ u_1\\ u_2\\ u_3\end{pmatrix}$$
+      </div>
+      <p>
+        For the fcc regular tetrahedron, the five symmetry-distinct probabilities
+        ($1 + 4 + 6 + 4 + 1 = 16$ total configurations) are:
+      </p>
+      <div class="cvm-eq">
+        $$\begin{aligned}
+        \rho_4^{AAAA} &= \tfrac{1}{16}(1 - 4u_1 + 6u_2 - 4u_3 + u_4), &
+        \rho_4^{AAAB}\;(\times 4) &= \tfrac{1}{16}(1 - 2u_1 + 2u_3 - u_4), \\
+        \rho_4^{AABB}\;(\times 6) &= \tfrac{1}{16}(1 - 2u_2 + u_4), &
+        \rho_4^{ABBB}\;(\times 4) &= \tfrac{1}{16}(1 + 2u_1 - 2u_3 - u_4), \\
+        \rho_4^{BBBB} &= \tfrac{1}{16}(1 + 4u_1 + 6u_2 + 4u_3 + u_4).
+        \end{aligned}$$
+      </div>
+      <p>
+        In the <strong>Quasichemical (pair) model</strong> with $m_p$ nearest-neighbour pairs per site
+        ($m_p = 4$ for bcc, $m_p = 6$ for fcc) and pair interaction $C_p$, the Gibbs energy of mixing is:
+      </p>
+      <div class="cvm-eq">
+        $$G_{mc} = m_p C_p (u_2 - 1) + RT\left[-(2m_p - 1)\sum_K \rho_1^K \ln \rho_1^K + m_p \sum_{K,L} \rho_2^{KL}\ln\rho_2^{KL}\right]$$
+      </div>
+    </section>
+
+    <!-- 4. DISORDERED A2 & ORDERED B2 -->
+    <section id="bcc-a2-b2" class="cvm-sec">
+      <h2>4. Disordered $\mathrm{BCC\_A2}$ and Ordered $\mathrm{BCC\_B2}$ (Orthogonal Basis)</h2>
+      <p>
+        The smallest compact cluster capturing both first-nearest-neighbour (I–n) and
+        second-nearest-neighbour (II–n) bonds in bcc is the <strong>irregular tetrahedron</strong>.
+        Crucially, the <em>exact same cluster</em> describes both disordered A2 and ordered B2
+        (CsCl-type) by partitioning its four sites into two sublattices:
+        $\alpha = \{p_1, p_4\}$ (cube corners) and $\beta = \{p_2, p_3\}$ (body centres).
+      </p>
+      <figure class="cvm-fig">
+        <img src="image/cvm_bcc_tetrahedron.png" alt="bcc irregular tetrahedron showing A2 and B2 sublattice numbering" style="max-width:680px;">
+        <figcaption><strong>Figure 2.</strong> Irregular tetrahedron in bcc. Left: disordered A2 numbering. Right: B2 sublattice and <em>expcvm10</em> numbering ($\alpha = \{p_1,p_4\}$, $\beta = \{p_2,p_3\}$; I–n pair $p_1$–$p_2$; II–n pairs $p_1$–$p_4$, $p_2$–$p_3$).</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Disordered $\mathrm{BCC\_A2}$ (6 orthogonal CFs incl. empty):</strong>
+          $[1,\; u_1,\; u_2^{(1)},\; u_2^{(2)},\; u_3,\; u_4]^T$, with weights
+          $m_{\mathrm{tet}}\gamma = 6$, $m_{\mathrm{tri}}\gamma = -12$,
+          $m_{\mathrm{II}}\gamma = 3$, $m_{\mathrm{I}}\gamma = 4$, $m_{\mathrm{pt}}\gamma = -1$.</li>
+        <li><strong>Ordered $\mathrm{BCC\_B2}$ (9 orthogonal CFs incl. empty):</strong>
+          symmetry breaking splits points into $\alpha, \beta$; II–n pairs into $\alpha\alpha, \beta\beta$;
+          and triangles into $\alpha\beta\beta, \beta\alpha\alpha$. The bulk composition and
+          <strong>long-range order (LRO) parameter</strong> are
+          $\bar{u}_1 = (u_1^\alpha + u_1^\beta)/2 = x_B - x_A$ and
+          $\eta = (u_1^\alpha - u_1^\beta)/2 = x_B^\alpha - x_B^\beta$.</li>
+      </ul>
+      <div class="cvm-eq">
+        $$\frac{S_N^{\mathrm{B2}}}{N} = 6 S_4 - 6 S_3^\alpha - 6 S_3^\beta + \frac{3}{2} S_2^{(2,\alpha)} + \frac{3}{2} S_2^{(2,\beta)} + 4 S_2^{(1)} - \frac{1}{2} S_1^\alpha - \frac{1}{2} S_1^\beta$$
+      </div>
+      <p class="small muted">
+        When $\alpha$ and $\beta$ become identical ($\eta = 0$, equal II–n pairs and triangles),
+        $S_N^{\mathrm{B2}}/N$ reduces identically to disordered $\mathrm{BCC\_A2}$.
+      </p>
+    </section>
+
+    <!-- 5. CVCF BASIS -->
+    <section id="cvcf" class="cvm-sec">
+      <h2>5. The CVCF Basis (Cluster Variables as Correlation Functions)</h2>
+      <p>
+        While the orthogonal basis is convenient for a fixed binary alloy, spin correlation functions
+        are less intuitive than actual cluster probabilities—and when extending to multicomponent
+        alloys, orthogonal basis changes force lower-order CECs to be transformed.
+        <strong>Jindal &amp; Lele (2025)</strong> proposed the <strong>CVCF basis</strong>
+        (implemented in <em>expcvm10</em>), choosing an independent subset of cluster probabilities
+        directly as correlation functions.
+      </p>
+      <p>For binary disordered <strong>$\mathrm{BCC\_A2}$</strong> (T-model, 6 coordinates):</p>
+      <div class="cvm-eq">
+        $$v_{4AB} = p_1^A p_2^B p_3^B p_4^A, \quad
+        v_{3AB} = p_1^A p_2^B p_3^B - p_1^B p_2^A p_3^A, \quad
+        v_{2AB2} = p_1^A p_4^B, \quad
+        v_{2AB1} = p_1^A p_2^B, \quad
+        x_A = p_1^A, \quad
+        x_B = p_1^B$$
+      </div>
+      <p>
+        These relate to the orthogonal vector
+        $\mathbf{u}_{\mathrm{orth}} = [1,\; u_1,\; u_2^{(1)},\; u_2^{(2)},\; u_3,\; u_4]^T$
+        via $\mathbf{v} = \mathbf{M}_{A2}\mathbf{u}_{\mathrm{orth}}$ and
+        $\mathbf{u}_{\mathrm{orth}} = \mathbf{T}_{A2}\mathbf{v}$
+        ($\mathbf{T}_{A2} = \mathbf{M}_{A2}^{-1}$), giving the transformed C-matrix
+        $\mathbf{C}_{\mathrm{CVCF}} = \mathbf{C}_{\mathrm{orth}}\mathbf{T}_{A2}$:
+      </p>
+      <div class="cvm-eq">
+        $$\mathbf{M}_{A2} = \begin{pmatrix}
+        1/16 & 0 & -1/4 & 1/8 & 0 & 1/16\\
+        0 & 1/4 & 0 & 0 & -1/4 & 0\\
+        1/4 & 0 & 0 & -1/4 & 0 & 0\\
+        1/4 & 0 & -1/4 & 0 & 0 & 0\\
+        1/2 & -1/2 & 0 & 0 & 0 & 0\\
+        1/2 & 1/2 & 0 & 0 & 0 & 0
+        \end{pmatrix}, \qquad
+        \mathbf{T}_{A2} = \begin{pmatrix}
+        0 & 0 & 0 & 0 & 1 & 1\\
+        0 & 0 & 0 & 0 & -1 & 1\\
+        0 & 0 & 0 & -4 & 1 & 1\\
+        0 & 0 & -4 & 0 & 1 & 1\\
+        0 & -4 & 0 & 0 & -1 & 1\\
+        16 & 0 & 8 & -16 & 1 & 1
+        \end{pmatrix}$$
+      </div>
+
+      <div class="cvm-widget" id="cvcf-widget">
+        <h4>Interactive: Binary $\mathrm{BCC\_A2}$ Orthogonal &harr; CVCF Explorer</h4>
+        <div class="cvm-sliders">
+          <div class="cvm-slider">
+            <label><span>Composition $x_B$</span><strong id="lbl-xb">0.50</strong></label>
+            <input type="range" id="sl-xb" min="0.05" max="0.95" step="0.01" value="0.50">
+          </div>
+          <div class="cvm-slider">
+            <label><span>I–n pair shift $\Delta u_2^{(1)}$ (from random)</span><strong id="lbl-du21">0.00</strong></label>
+            <input type="range" id="sl-du21" min="-0.30" max="0.30" step="0.01" value="0.00">
+          </div>
+        </div>
+        <div class="cvm-readout" id="cvcf-readout"></div>
+        <div class="cvm-warn ok" id="cvcf-status"></div>
+      </div>
+
+      <h3>Extension to Ordered $\mathrm{BCC\_B2}$ (Even/Odd Scheme)</h3>
+      <p>
+        For binary ordered <strong>$\mathrm{BCC\_B2}$</strong>, <em>expcvm10</em> splits the coordinates
+        into <strong>4 even SRO variables</strong> ($v_{4AB}, v_{3AB}, v_{2AB2}, v_{2AB1}$, which
+        directly inherit the parent $\mathrm{BCC\_A2}$ CECs), <strong>2 odd SRO variables</strong>
+        ($\Delta v_{3AB}, \Delta v_{2AB2}$, which carry <em>no CEC</em> and enter solely through
+        entropy), and <strong>4 sublattice site fractions</strong> ($x_{A1}, x_{B1}, x_{A2}, x_{B2}$).
+        Because the two sublattice normalizations replace $u_0 = 1$, $\mathbf{M}_{B2}$ is $10 \times 9$
+        (rank 9), and a block left-inverse $\mathbf{T}_{B2}$ ($9 \times 10$) satisfies
+        $\mathbf{T}_{B2}\mathbf{M}_{B2} = \mathbf{I}_9$.
+      </p>
+
+      <h3>Gibbs Energy &amp; Purely Entropic Hessian</h3>
+      <p>
+        With $\mathbf{u}_2 = [\mathbf{v},\; \mathbf{x}]^T$, both the reference energy
+        $G_0(\mathbf{x},T) = \sum_i x_i\,\mathrm{GHSER}_i(T)$ and enthalpy
+        $H(\mathbf{v}) = \sum_m e_m v_m$ are <strong>linear</strong> in $\mathbf{u}_2$.
+        Therefore the Hessian matrix in the CVCF basis is <em>purely entropic</em>:
+      </p>
+      <div class="cvm-eq">
+        $$G(\mathbf{u}_2, T) = G_0 + H - T S, \qquad
+        \frac{\partial^2 G}{\partial u_{2,m}\,\partial u_{2,n}} = RT \sum_c \frac{W_c}{\mathrm{CV}_c}
+        \left(\frac{\partial \mathrm{CV}_c}{\partial u_{2,m}}\right)
+        \left(\frac{\partial \mathrm{CV}_c}{\partial u_{2,n}}\right)$$
+      </div>
+      <p class="small muted">
+        Near the simplex boundary ($\mathrm{CV}_c &lt; 10^{-12}$), <em>expcvm10</em> smoothly continues
+        $\mathrm{CV}_c \ln \mathrm{CV}_c$ with a quadratic penalty so energy, gradient, and Hessian
+        stay mutually consistent during Newton–Raphson iterations.
+      </p>
+    </section>
+
+    <!-- 6. INTERNAL EQUILIBRIA -->
+    <section id="equilibria" class="cvm-sec">
+      <h2>6. Solving Internal Equilibria</h2>
+      <p>
+        At fixed $(T, x_B)$, internal equilibrium minimizes $G$ with respect to the independent
+        internal variables $\mathbf{z}$ ($\nabla G = \mathbf{0}$). Two main algorithms are used:
+      </p>
+      <div class="cvm-tbl-wrap">
+        <table class="cvm-tbl">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>NR (Orthogonal)</th>
+              <th>NR (CVCF)</th>
+              <th>Natural Iteration (NI)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="left">Ensemble</td>
+              <td>Canonical $(T, x_B)$</td>
+              <td>Canonical $(T, x_B)$</td>
+              <td>Grand canonical $(T, \mu)$</td>
+            </tr>
+            <tr>
+              <td class="left">Free variables (bcc A2 / B2)</td>
+              <td>4 SRO / 1 LRO + 6 SRO</td>
+              <td>4 SRO / 1 LRO + 6 SRO</td>
+              <td>All cluster probabilities</td>
+            </tr>
+            <tr>
+              <td class="left">Convergence</td>
+              <td>Quadratic</td>
+              <td>Quadratic</td>
+              <td>Linear (monotonic)</td>
+            </tr>
+            <tr>
+              <td class="left">Hessian required?</td>
+              <td>Yes</td>
+              <td>Yes (purely entropic)</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td class="left">Parameter inheritance</td>
+              <td>Needs basis transform</td>
+              <td>Direct (basis-independent)</td>
+              <td>Fixed cluster energy</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        In <strong>Newton–Raphson (NR)</strong>, each step solves
+        $\mathbf{H}\,\delta\mathbf{z} = -\nabla G$ with a backtracking line search to keep all
+        cluster probabilities positive. In Kikuchi&rsquo;s <strong>Natural Iteration (NI)</strong>
+        method, the basic-cluster probability is updated directly from an exponential superposition
+        formula and fed back to the subclusters via reduction sums—slower near convergence, but
+        requiring no Hessian inversion.
+      </p>
+    </section>
+
+    <!-- 7. REFERENCES -->
+    <section id="refs" class="cvm-sec">
+      <h2>7. Key References</h2>
+      <ul class="small">
+        <li>Jindal, V., &amp; Lele, S. (2025). Multicomponent cluster variation method: Application to high entropy alloys. <em>CALPHAD</em>, 89, 102825. <a href="https://doi.org/10.1016/j.calphad.2025.102825" rel="noopener">doi:10.1016/j.calphad.2025.102825</a></li>
+        <li>de Fontaine, D. (1994). Cluster approach to order–disorder transformations in alloys. <em>Solid State Physics</em>, 47, 33–176.</li>
+        <li>Inden, G., &amp; Pitsch, W. (1991). Atomic ordering. In <em>Materials Science and Technology</em>, Vol. 5, VCH, 497–552.</li>
+        <li>Kikuchi, R. (1951). A theory of cooperative phenomena. <em>Physical Review</em>, 81(6), 988–1003.</li>
+        <li>Kikuchi, R. (1974). Superposition approximation and natural iteration calculation in cluster-variation method. <em>J. Chem. Phys.</em>, 60(3), 1071–1080.</li>
+        <li>Sanchez, J. M., Ducastelle, F., &amp; Gratias, D. (1984). Generalized cluster description of multicomponent systems. <em>Physica A</em>, 128(1–2), 334–350.</li>
+        <li>Sanchez, J. M., &amp; de Fontaine, D. (1978). The fcc Ising model in the cluster variation approximation. <em>Phys. Rev. B</em>, 17(7), 2926–2936.</li>
+        <li>Sarma, B. N., &amp; Lele, S. (2005). Transformations among CE–CVM model parameters for multicomponent systems. <em>Bull. Mater. Sci.</em>, 28(3), 293–298.</li>
+      </ul>
+      <p class="small muted" style="margin-top:16px;">
+        <strong>Coming next:</strong> downloadable PDF edition, companion Python notebooks, and multicomponent ($K \ge 3$) CVM modules.
+      </p>
+    </section>
+  </article>
+</main>
+
+<!-- BEGIN footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="fcol">Materials Modeling Lab<br>Department of Metallurgical Engineering<br>IIT (BHU), Varanasi 221005, India</div>
+    <div class="fcol"><a href="mailto:vjindal.met@iitbhu.ac.in">vjindal.met@iitbhu.ac.in</a><br>+91-542-7165640<br>Room 034, Met. Engg. Block &middot; <a href="Contact_Us.html">Contact</a></div>
+    <div class="fcol"><a href="News.html">News</a><br><a href="Lab_facilities.html">Lab facilities</a><br><a href="https://scholar.google.com/citations?user=IEVIvqEAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></div>
+    <div class="copy">Funded by SERB, DRDO, SRTMI-SAIL, I-DAPT Hub and IIT (BHU).</div>
+  </div>
+</footer>
+<!-- END footer -->
+
+<script>
+(function () {
+  // ---- Widget 1: Barker's Recursion Walkthrough ----
+  const KB_MODELS = {
+    bcc_a2: {
+      name: 'bcc (A2) Irregular Tetrahedron',
+      rows: [
+        { type: 'Tetrahedron (5)', m: 6, r: 4, n: [1,4,2,4,4], g: 1 },
+        { type: 'Triangle (4)',    m: 12, r: 3, n: [0,1,1,2,3], g: -1 },
+        { type: 'II–n pair (3)',   m: 3, r: 2, n: [0,0,1,0,2], g: 1 },
+        { type: 'I–n pair (2)',    m: 4, r: 2, n: [0,0,0,1,2], g: 1 },
+        { type: 'Point (1)',       m: 1, r: 1, n: [0,0,0,0,1], g: -1 }
+      ],
+      steps: [
+        'γ5 = 1   (maximal cluster normalized)',
+        'Triangle:  12 = 12·γ4 + 6·4·(1)              ⇒ γ4 = −1',
+        'II–n pair:  3 =  3·γ3 + 12·1·(−1) + 6·2·(1)  ⇒ γ3 = +1',
+        'I–n pair:   4 =  4·γ2 + 12·2·(−1) + 6·4·(1)  ⇒ γ2 = +1',
+        'Point:      1 =  1·γ1 + 4·2 + 3·2 − 12·3 + 6·4 ⇒ γ1 = −1',
+        'Random-limit check: 6(4) − 12(3) + 3(2) + 4(2) − 1(1) = 1 · S₁ ✓'
+      ]
+    },
+    fcc_a1: {
+      name: 'fcc (A1) Regular Tetrahedron',
+      rows: [
+        { type: 'Tetrahedron (4)', m: 2, r: 4, n: [1,4,6,4], g: 1 },
+        { type: 'Triangle (3)',    m: 8, r: 3, n: [0,1,3,3], g: 0 },
+        { type: 'I–n pair (2)',    m: 6, r: 2, n: [0,0,1,2], g: -1 },
+        { type: 'Point (1)',       m: 1, r: 1, n: [0,0,0,1], g: 5 }
+      ],
+      steps: [
+        'γ4 = 1   (maximal cluster normalized)',
+        'Triangle:  8 = 8·γ3 + 2·4·(1)               ⇒ γ3 = 0',
+        'I–n pair:  6 = 6·γ2 + 8·3·(0) + 2·6·(1)     ⇒ γ2 = −1',
+        'Point:     1 = 1·γ1 + 6·2·(−1) + 2·4·(1)    ⇒ γ1 = +5',
+        'Random-limit check: 2(4) + 0(3) − 6(2) + 5(1) = 1 · S₁ ✓'
+      ]
+    },
+    bcc_pair: {
+      name: 'bcc (A2) Pair Approximation',
+      rows: [
+        { type: 'I–n pair (2)', m: 4, r: 2, n: [1,2], g: 1 },
+        { type: 'Point (1)',    m: 1, r: 1, n: [0,1], g: -7 }
+      ],
+      steps: [
+        'γ2 = 1   (maximal cluster normalized)',
+        'Point: 1 = 1·γ1 + 4·2·(1) ⇒ γ1 = −7',
+        'Random-limit check: 4(2) − 7(1) = 1 · S₁ ✓'
+      ]
+    },
+    tri_2d: {
+      name: '2D Triangular Lattice (CP-Net)',
+      rows: [
+        { type: 'Triangle (3)', m: 2, r: 3, n: [1,3,3], g: 1 },
+        { type: 'Pair (2)',     m: 3, r: 2, n: [0,1,2], g: -1 },
+        { type: 'Point (1)',    m: 1, r: 1, n: [0,0,1], g: 1 }
+      ],
+      steps: [
+        'γ3 = 1   (maximal cluster normalized)',
+        'Pair:  3 = 3·γ2 + 2·3·(1)            ⇒ γ2 = −1',
+        'Point: 1 = 1·γ1 + 3·2·(−1) + 2·3·(1) ⇒ γ1 = +1',
+        'Random-limit check: 2(3) − 3(2) + 1(1) = 1 · S₁ ✓'
+      ]
+    }
+  };
+
+  function renderKB(key) {
+    const mod = KB_MODELS[key];
+    const k = mod.rows.length;
+    let html = '<thead><tr><th>Cluster</th><th>m<sub>i</sub></th>';
+    for (let j = 0; j < k; j++) html += `<th>n<sub>i</sub><sup>${k - j}</sup></th>`;
+    html += '<th>&gamma;<sub>i</sub></th><th>m<sub>i</sub>&gamma;<sub>i</sub></th></tr></thead><tbody>';
+    for (const r of mod.rows) {
+      html += `<tr><td class="left">${r.type}</td><td>${r.m}</td>`;
+      for (const c of r.n) html += `<td>${c}</td>`;
+      html += `<td><strong>${r.g >= 0 ? r.g : '&minus;' + (-r.g)}</strong></td><td>${r.m * r.g >= 0 ? r.m * r.g : '&minus;' + (-r.m * r.g)}</td></tr>`;
+    }
+    html += '</tbody>';
+    document.getElementById('kb-table').innerHTML = html;
+    document.getElementById('kb-log').innerHTML = mod.steps.map(s => `<div>${s}</div>`).join('');
+  }
+
+  document.querySelectorAll('#kb-widget .cvm-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#kb-widget .cvm-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderKB(btn.dataset.kb);
+    });
+  });
+  renderKB('bcc_a2');
+
+  // ---- Widget 2: Binary BCC_A2 Orthogonal <-> CVCF Explorer ----
+  const slXb = document.getElementById('sl-xb');
+  const slDu = document.getElementById('sl-du21');
+  function updateCVCF() {
+    const xB = parseFloat(slXb.value);
+    const xA = 1 - xB;
+    const u1 = xB - xA;
+    const du21 = parseFloat(slDu.value);
+    const u21 = u1 * u1 + du21;
+    // Keep II-n, tri, tet at superposition-like baseline scaled from u1
+    const u22 = u1 * u1;
+    const u3  = u1 * u1 * u1;
+    const u4  = u1 * u1 * u1 * u1;
+
+    // v = M_A2 * [1, u1, u21, u22, u3, u4]
+    const v4AB  = 1/16 - 0.25*u21 + 0.125*u22 + (1/16)*u4;
+    const v3AB  = 0.25*u1 - 0.25*u3;
+    const v2AB2 = 0.25 - 0.25*u22;
+    const v2AB1 = 0.25 - 0.25*u21;
+
+    // Check I-n pair probabilities
+    const pAA = 0.25 * (1 - 2*u1 + u21);
+    const pAB = v2AB1;
+    const pBB = 0.25 * (1 + 2*u1 + u21);
+
+    // Check tetrahedron AAAA, AABB, BBBB as quick physicality indicator
+    const minP = Math.min(pAA, pAB, pBB, v4AB);
+    const valid = minP >= 0;
+
+    document.getElementById('lbl-xb').textContent = xB.toFixed(2);
+    document.getElementById('lbl-du21').textContent = (du21 >= 0 ? '+' : '') + du21.toFixed(2);
+
+    const sroLabel = du21 < -0.005 ? 'Ordering tendency (more A–B bonds)'
+                   : du21 >  0.005 ? 'Clustering tendency (fewer A–B bonds)'
+                   : 'Random solid solution';
+
+    document.getElementById('cvcf-readout').innerHTML = [
+      ['v₄AB (tetr.)', v4AB.toFixed(4)],
+      ['v₃AB (tri.)', v3AB.toFixed(4)],
+      ['v₂AB2 (II–n)', v2AB2.toFixed(4)],
+      ['v₂AB1 = ρ₁₂ᴬᴮ (I–n)', v2AB1.toFixed(4)],
+      ['u₂⁽¹⁾ (I–n orth.)', u21.toFixed(4)],
+      ['State', sroLabel]
+    ].map(([k, v]) => `<div class="cvm-stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+
+    const st = document.getElementById('cvcf-status');
+    if (valid) {
+      st.className = 'cvm-warn ok';
+      st.textContent = `Physical pair probabilities: ρ_AA = ${pAA.toFixed(4)}, ρ_AB = ${pAB.toFixed(4)}, ρ_BB = ${pBB.toFixed(4)} (sum = ${(pAA+2*pAB+pBB).toFixed(2)}).`;
+    } else {
+      st.className = 'cvm-warn bad';
+      st.textContent = `Out of simplex: at least one probability is negative (ρ_AA = ${pAA.toFixed(4)}, ρ_AB = ${pAB.toFixed(4)}, ρ_BB = ${pBB.toFixed(4)}, v₄AB = ${v4AB.toFixed(4)}). Reduce |Δu₂⁽¹⁾|.`;
+    }
+  }
+  slXb.addEventListener('input', updateCVCF);
+  slDu.addEventListener('input', updateCVCF);
+  updateCVCF();
+})();
+</script>
+</body>
+</html>
